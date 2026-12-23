@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-IrFQUpPFFwFZOxAevcw5+rdfh9E3pp7KuWArUKbF6SI='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://formsubmit.co data:; form-action 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-BaAYH4kxnqRuWeF6+qg6oKf6GI7ZRPEcqUIiLjogdHk='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://formsubmit.co data:; form-action 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>1B Tree GROWalition: Plant a billion trees on Earth Day, 22 April 2027</title>
 <meta name="description" content="Twelve nations pledged at COP31 to plant more than one billion trees in 24 hours on Earth Day, 22 April 2027. Kenya is leading the way. Take action.">
@@ -465,7 +465,7 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
 </section>
 
 <section class="band" aria-label="Eleven governments joined Kenya at COP31">
-  <div class="band-bg" data-speed="0.22"><img src="/assets/cop31-thailand.jpg" alt="Thailand's delegation with Jimi Cohen at the Thailand pavilion, COP31" width="1200" height="900" loading="lazy"></div>
+  <div class="band-bg" data-speed="0.22"><img data-src="/assets/cop31-thailand.jpg" alt="Thailand's delegation with Jimi Cohen at the Thailand pavilion, COP31" width="1200" height="900"></div>
   <div class="wrap">
     <div class="kicker rv">Signed at COP31</div>
     <h2 class="rv d1">Eleven governments joined <em>Kenya</em>.</h2>
@@ -550,7 +550,7 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
 </section>
 
 <section class="band" aria-label="Inspired by Ethiopia">
-  <div class="band-bg" data-speed="0.22"><img src="/assets/ethiopia-2025.jpg" alt="A Green Legacy planting day in Ethiopia in 2025, with the national flag and a 700 million seedlings banner" width="1200" height="672" loading="lazy"></div>
+  <div class="band-bg" data-speed="0.22"><img data-src="/assets/ethiopia-2025.jpg" alt="A Green Legacy planting day in Ethiopia in 2025, with the national flag and a 700 million seedlings banner" width="1200" height="672"></div>
   <div class="wrap">
     <div class="kicker rv">Inspired by Ethiopia</div>
     <span class="big rv d1" data-count="805.3" data-dec="1" data-suffix="M">805.3M</span>
@@ -848,6 +848,12 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
       <span class="btn btn-outline">${esc(w.cta)} <span aria-hidden="true">→</span></span>
     </button>`).join('');
   document.querySelectorAll('.rv').forEach((el) => io.observe(el));
+  // The two photo bands load when the reader is near them, not with the first screen:
+  // on a slow phone Chrome's own lazy loading fetches anything within ~2,500 px.
+  const near = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.src = e.target.dataset.src; near.unobserve(e.target); }
+  }), {rootMargin: '600px 0px'});
+  document.querySelectorAll('img[data-src]').forEach((img) => near.observe(img));
   frame();
 
   // photo viewer
