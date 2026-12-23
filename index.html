@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-BaAYH4kxnqRuWeF6+qg6oKf6GI7ZRPEcqUIiLjogdHk='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://formsubmit.co data:; form-action 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-flbRgj/GGSE1EtiHBhW4mo4860obylorB8MsslzPuFY='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://formsubmit.co data:; form-action 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>1B Tree GROWalition: Plant a billion trees on Earth Day, 22 April 2027</title>
 <meta name="description" content="Twelve nations pledged at COP31 to plant more than one billion trees in 24 hours on Earth Day, 22 April 2027. Kenya is leading the way. Take action.">
@@ -722,7 +722,7 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
     <label>Phone / WhatsApp <span>(optional)</span><input name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="+1 555 123 4567"></label>
     <div class="hp" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
     <div class="err" id="err" role="alert" hidden></div>
-    <p class="wait" id="wait" role="status" hidden>Still sending. Our form service can take up to two minutes, so please keep this page open. You can close this box; we will tell you on this page when it has gone.</p>
+    <p class="wait" id="wait" role="status" hidden>Still sending. Our form service can take two minutes or more, so please keep this page open. You can close this box; we will tell you on this page when it has gone.</p>
     <button class="btn btn-hero" type="submit" id="send"></button>
     <p class="fine">We'll only contact you about the GROWalition. Unsubscribe anytime. Prefer email? Write to <a class="mail-alt" href="mailto:jimi@treegens.org">jimi@treegens.org</a>.</p>
   </form>
@@ -915,9 +915,9 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
     pending++;
     try {
       if (!raw.website) {  // honeypot: bots fill it, people never see it
-        // The relay has taken 75 to 80 s to answer. Nothing says "sent" until it does;
-        // after 150 s with no answer we say we could not confirm it (keepalive lets it finish).
-        const ctl = new AbortController(), cap = setTimeout(() => ctl.abort(), 150000);
+        // The relay has taken 75 to 115 s to answer. Nothing says "sent" until it does;
+        // after 240 s with no answer we say we could not confirm it (keepalive lets it finish).
+        const ctl = new AbortController(), cap = setTimeout(() => ctl.abort(), 240000);
         const res = await fetch(ENDPOINT, {
           method: 'POST', keepalive: true, signal: ctl.signal,
           headers: {'Content-Type': 'application/json', Accept: 'application/json'},
