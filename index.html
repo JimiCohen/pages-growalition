@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-0BGZK02dBB+dq41VE4JHgspUJIk78jU/M+KR7P1BQ0o='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://api.web3forms.com https://formsubmit.co data:; form-action 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-3rMPqGDs/KEEJXA+QMXWaVL+kz+mrUM+xwPodHklzD4='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://api.web3forms.com https://formsubmit.co data:; form-action 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>1B Tree GROWalition: Plant a billion trees on Earth Day, 22 April 2027</title>
 <meta name="description" content="Twelve nations pledged at COP31 to plant more than one billion trees in 24 hours on Earth Day, 22 April 2027. Kenya is leading the way. Take action.">
@@ -959,11 +959,13 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
     headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify(body),
   }).then((res) => res.json().catch(() => ({})).then((j) => ({ok: res.ok, j})));
   async function relay(w, d) {
-    const subject = `GROWalition sign-up: ${w.label} (${d.org ? d.org + ', ' : ''}${d.name})`;
-    const fields = {role: w.label, organisation: d.org, name: d.name, email: d.email, phone: d.phone, page: location.href};
+    // Short, bracket-free subject (organisation and name are in the body), plain sender label:
+    // a domain as display name on mail from web3forms.com reads as spoofing to spam filters.
+    const subject = `GROWalition sign-up: ${w.label}`;
+    const fields = {role: w.label, organisation: d.org, name: d.name, email: d.email, phone: d.phone, page: location.origin + location.pathname};
     if (WEB3FORMS_KEY) {
       try {
-        const r = await post('https://api.web3forms.com/submit', {access_key: WEB3FORMS_KEY, subject, from_name: 'growalition.org', ...fields}, AbortSignal.timeout(20000));
+        const r = await post('https://api.web3forms.com/submit', {access_key: WEB3FORMS_KEY, subject, from_name: 'GROWalition sign-ups', replyto: d.email, ...fields}, AbortSignal.timeout(20000));
         if (r.ok && r.j.success === true) return;
       } catch {}
     }
