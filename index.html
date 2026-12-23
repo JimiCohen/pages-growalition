@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-flbRgj/GGSE1EtiHBhW4mo4860obylorB8MsslzPuFY='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://formsubmit.co data:; form-action 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-nAIsSjgW1cEgirG+I7Me/Yfcd+VnExQWTscBTEnCjxs='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://api.web3forms.com https://formsubmit.co data:; form-action 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>1B Tree GROWalition: Plant a billion trees on Earth Day, 22 April 2027</title>
 <meta name="description" content="Twelve nations pledged at COP31 to plant more than one billion trees in 24 hours on Earth Day, 22 April 2027. Kenya is leading the way. Take action.">
@@ -43,7 +43,7 @@
 :root{
   --bg:hsl(110 40% 98%);--fg:hsl(145 55% 10%);--card:#fff;--primary:hsl(140 45% 22%);
   --on-dark:hsl(110 50% 96%);--glow:hsl(130 55% 42%);--glow-text:hsl(130 55% 30%);--secondary:hsl(135 35% 93%);
-  --muted:hsl(145 15% 36%);--accent:hsl(130 55% 55%);--border:hsl(130 25% 86%);--input:hsl(130 25% 88%);
+  --muted:hsl(145 15% 36%);--on-mint:hsl(140 50% 17%);--accent:hsl(130 55% 55%);--border:hsl(130 25% 86%);--input:hsl(130 25% 88%);
   --night:hsl(150 60% 5%);
   --deep:radial-gradient(ellipse at 70% 30%,hsl(140 45% 22%) 0%,hsl(145 55% 12%) 60%,hsl(150 60% 6%) 100%);
   --mint:linear-gradient(135deg,hsl(130 55% 55%) 0%,hsl(150 40% 68%) 100%);
@@ -76,14 +76,16 @@ h2 em,h3 em{font-style:italic;color:var(--glow)}
 .pad{padding:7rem 0}
 @media(min-width:768px){.pad{padding:9.5rem 0}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:0;border-radius:999px;font:600 1rem/1 var(--sans);padding:1rem 2rem;cursor:pointer;text-decoration:none;transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .3s,color .3s}
-.btn-hero{background:var(--mint);color:var(--primary);box-shadow:var(--shadow-glow)}
+.btn-hero{background:var(--mint);color:var(--on-mint);box-shadow:var(--shadow-glow)}
 .btn-hero:hover{transform:translateY(-2px) scale(1.02)}
 .btn-hero:disabled{opacity:.6;cursor:wait;transform:none}
 .btn-ghost{color:var(--on-dark);border:1px solid hsl(110 50% 96% / .3);background:hsl(110 50% 96% / .06);backdrop-filter:blur(6px)}
 .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
 .btn-outline{background:transparent;color:var(--primary);border:1.5px solid var(--primary);padding:.8rem 1.6rem;font-size:.95rem}
 .btn svg{width:1rem;height:1rem}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+:focus-visible{outline:2px solid var(--on-mint);outline-offset:3px;box-shadow:0 0 0 5px hsl(130 55% 70% / .9)}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.wait:empty,.fine:empty{display:none}
 
 /* reveal + parallax (only when JS runs; content stays visible without it) */
 .js .rv{opacity:0;transform:translateY(36px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
@@ -139,7 +141,7 @@ h1 .w>span{display:inline-block;animation:rise 1.2s var(--ease) both}
 @keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 
 /* nation ticker */
-.ticker{position:relative;overflow:hidden;background:var(--mint);color:var(--primary);padding:1.05rem 0;border-block:1px solid hsl(130 55% 40% / .25)}
+.ticker{position:relative;overflow:hidden;background:var(--mint);color:var(--on-mint);padding:1.05rem 0;border-block:1px solid hsl(130 55% 40% / .25)}
 .ticker-track{display:flex;width:max-content;animation:tick 40s linear infinite}
 .ticker:hover .ticker-track{animation-play-state:paused}
 .ticker span{display:flex;align-items:center;gap:.6rem;padding:0 1.6rem;font:600 1rem var(--sans);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
@@ -206,6 +208,9 @@ h1 .w>span{display:inline-block;animation:rise 1.2s var(--ease) both}
 .press-side .label{margin-top:.75rem;color:var(--accent)}
 .press-side p{line-height:1.6;color:hsl(110 50% 96% / .8)}
 .press-side a:not(.btn){color:var(--accent);text-underline-offset:3px}
+.dl-list{margin:0;padding-left:1.4rem;display:grid;grid-template-columns:1fr 1fr;gap:.35rem 1.25rem;font-size:.9rem;line-height:1.5;color:hsl(110 50% 96% / .8)}
+.lb-dl{margin-top:.5rem;text-align:center}
+.lb-dl a{color:var(--accent);font-weight:600;text-underline-offset:3px}
 
 /* lightbox */
 #lb{width:min(92vw,72rem);max-width:none;max-height:92vh;padding:0;border:0;background:transparent;overflow:visible}
@@ -226,6 +231,7 @@ h1 .w>span{display:inline-block;animation:rise 1.2s var(--ease) both}
 .fcard .body{padding:2rem;display:flex;flex-direction:column;gap:1rem;flex:1}
 .fcard .stat{font:600 clamp(3rem,6vw,4.75rem)/.9 var(--serif);letter-spacing:-.04em;color:var(--glow)}
 .fcard .stat small{font:500 1rem var(--sans);letter-spacing:0;color:var(--muted);margin-left:.4rem}
+.fcard.dk .stat small{color:hsl(110 50% 96% / .75)}
 .fcard h3{font-size:1.6rem}
 .fcard p{line-height:1.7;color:var(--muted)}
 .fcard .tag{font-size:.65rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--glow-text)}
@@ -279,7 +285,7 @@ h1 .w>span{display:inline-block;animation:rise 1.2s var(--ease) both}
 .join h3{font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.1}
 .join ol{list-style:none;margin:2rem 0;padding:0;display:grid;gap:1.5rem}
 @media(min-width:900px){.join ol{grid-template-columns:repeat(3,1fr)}}
-.join li b{display:flex;width:2.25rem;height:2.25rem;align-items:center;justify-content:center;border-radius:999px;background:var(--mint);color:var(--primary);font-weight:700}
+.join li b{display:flex;width:2.25rem;height:2.25rem;align-items:center;justify-content:center;border-radius:999px;background:var(--mint);color:var(--on-mint);font-weight:700}
 .join h4{margin-top:.8rem;font:600 1.1rem/1.3 var(--sans);letter-spacing:0}
 .join li p{margin-top:.4rem;line-height:1.6;color:var(--muted)}
 .join-lead{margin-top:1rem;max-width:44rem;line-height:1.7;color:var(--muted)}
@@ -325,7 +331,7 @@ footer{background:var(--night);color:var(--on-dark);overflow:hidden}
 .foot a:hover{color:var(--accent)}
 .day{margin-top:.75rem;font:400 2rem var(--serif)}
 .mega{font:600 clamp(4rem,15vw,13rem)/.8 var(--serif);letter-spacing:-.05em;text-align:center;white-space:nowrap;color:transparent;-webkit-text-stroke:1px hsl(130 55% 55% / .25);padding:0 0 .5rem;user-select:none}
-.copy{border-top:1px solid hsl(110 50% 96% / .1);padding-top:1.5rem;padding-bottom:2.5rem;font-size:.75rem;color:hsl(110 50% 96% / .45)}
+.copy{border-top:1px solid hsl(110 50% 96% / .1);padding-top:1.5rem;padding-bottom:2.5rem;font-size:.75rem;color:hsl(110 50% 96% / .62)}
 
 /* sign-up dialog */
 #dlg{width:min(28rem,calc(100vw - 2rem));max-height:92vh;padding:0;border:1px solid var(--border);border-radius:1.5rem;background:var(--card);color:var(--fg);box-shadow:var(--shadow-deep);overflow:auto}
@@ -479,20 +485,20 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
     <h2 class="rv d1">The pledges, <em>in pictures</em>.</h2>
     <div class="wall" id="wall">
       <div data-speed="0" data-col>
-        <figure class="ph rv" data-i="0"><img src="/assets/cop31-congo.jpg" alt="The Republic of the Congo delegate with Jimi Cohen at COP31" width="900" height="1200" loading="lazy"><figcaption><b>Photo 1</b>Republic of the Congo joins the GROWalition at COP31.</figcaption></figure>
-        <figure class="ph rv" data-i="3"><img src="/assets/cop31-seychelles.jpg" alt="Seychelles' delegate holds the signed GROWalition pledge with Jimi Cohen" width="900" height="1200" loading="lazy"><figcaption><b>Photo 4</b>Seychelles signs on to the GROWalition at COP31.</figcaption></figure>
-        <figure class="ph rv" data-i="6"><img src="/assets/cop31-venezuela.jpg" alt="Venezuela's delegation with Jimi Cohen holding the signed pledge at COP31" width="1200" height="900" loading="lazy"><figcaption><b>Photo 7</b>Venezuela signs on to the GROWalition at COP31.</figcaption></figure>
+        <figure class="ph rv" data-i="0" data-hd="1ymWbCoEbOCOBZ3rHcyKV7jpjrtZLXAU5"><img src="/assets/cop31-congo.jpg" alt="The Republic of the Congo delegate with Jimi Cohen at COP31" width="900" height="1200" loading="lazy"><figcaption><b>Photo 1</b>Republic of the Congo joins the GROWalition at COP31.</figcaption></figure>
+        <figure class="ph rv" data-i="3" data-hd="12M7f9FDwF0wx7Ec2pkdDS3VtFCrseyuW"><img src="/assets/cop31-seychelles.jpg" alt="Seychelles' delegate holds the signed GROWalition pledge with Jimi Cohen" width="900" height="1200" loading="lazy"><figcaption><b>Photo 4</b>Seychelles signs on to the GROWalition at COP31.</figcaption></figure>
+        <figure class="ph rv" data-i="6" data-hd="1PJUksNcI51hyfzvBUVBA8V0ygrW8fyou"><img src="/assets/cop31-venezuela.jpg" alt="Venezuela's delegation with Jimi Cohen holding the signed pledge at COP31" width="1200" height="900" loading="lazy"><figcaption><b>Photo 7</b>Venezuela signs on to the GROWalition at COP31.</figcaption></figure>
       </div>
       <div data-speed="-0.12" data-col>
-        <figure class="ph rv d1" data-i="1"><img src="/assets/cop31-papua-new-guinea.jpg" alt="Papua New Guinea's delegate signs the GROWalition pledge at COP31" width="1200" height="646" loading="lazy"><figcaption><b>Photo 2</b>Papua New Guinea signs on to the GROWalition at COP31.</figcaption></figure>
-        <figure class="ph rv d1" data-i="4"><img src="/assets/cop31-thailand.jpg" alt="Thailand's delegation with Jimi Cohen at the Thailand pavilion, COP31" width="1200" height="900" loading="lazy"><figcaption><b>Photo 5</b>Thailand joins the GROWalition at COP31.</figcaption></figure>
-        <figure class="ph rv d1" data-i="7"><img src="/assets/cop31-togo.jpg" alt="Togo's delegate signs the GROWalition pledge with Jimi Cohen at COP31" width="1200" height="665" loading="lazy"><figcaption><b>Photo 8</b>Togo signs on to the GROWalition at COP31.</figcaption></figure>
+        <figure class="ph rv d1" data-i="1" data-hd="1LzBVhqLGHdM3EPENboJKqZFt-0cwBfaa"><img src="/assets/cop31-papua-new-guinea.jpg" alt="Papua New Guinea's delegate signs the GROWalition pledge at COP31" width="1200" height="646" loading="lazy"><figcaption><b>Photo 2</b>Papua New Guinea signs on to the GROWalition at COP31.</figcaption></figure>
+        <figure class="ph rv d1" data-i="4" data-hd="1DfD1yjELKVjO8unrav7nLfX1Y-rcv5Nb"><img src="/assets/cop31-thailand.jpg" alt="Thailand's delegation with Jimi Cohen at the Thailand pavilion, COP31" width="1200" height="900" loading="lazy"><figcaption><b>Photo 5</b>Thailand joins the GROWalition at COP31.</figcaption></figure>
+        <figure class="ph rv d1" data-i="7" data-hd="1fPUnz9w6OpicIJTUltYfryfpvYbPsqTE"><img src="/assets/cop31-togo.jpg" alt="Togo's delegate signs the GROWalition pledge with Jimi Cohen at COP31" width="1200" height="665" loading="lazy"><figcaption><b>Photo 8</b>Togo signs on to the GROWalition at COP31.</figcaption></figure>
       </div>
       <div data-speed="0.06" data-col>
-        <figure class="ph rv d2" data-i="2"><img src="/assets/cop31-palau.jpg" alt="Palau's delegate shakes hands with Jimi Cohen at COP31" width="1200" height="648" loading="lazy"><figcaption><b>Photo 3</b>Palau joins the GROWalition at COP31.</figcaption></figure>
-        <figure class="ph rv d2" data-i="5"><img src="/assets/cop31-pakistan.jpg" alt="Pakistan's delegate and Jimi Cohen hold the signed pledge at COP31" width="1200" height="900" loading="lazy"><figcaption><b>Photo 6</b>Pakistan signs on to the GROWalition at COP31.</figcaption></figure>
-        <figure class="ph rv d2" data-i="8"><img src="/assets/cop31-brazil.jpg" alt="Brazil's delegate and Jimi Cohen at COP31" width="1200" height="653" loading="lazy"><figcaption><b>Photo 9</b>Brazil joins the GROWalition at COP31.</figcaption></figure>
-        <figure class="ph rv d2" data-i="9"><img src="/assets/cop31-guatemala.jpg" alt="Guatemala's delegate shakes hands with Jimi Cohen, who holds the signed GROWalition pledge, at COP31" width="900" height="1200" loading="lazy"><figcaption><b>Photo 10</b>Guatemala signs on to the GROWalition at COP31.</figcaption></figure>
+        <figure class="ph rv d2" data-i="2" data-hd="1O8OIVUbjXB9dpoLwadU0yEhkDA_w7N_7"><img src="/assets/cop31-palau.jpg" alt="Palau's delegate shakes hands with Jimi Cohen at COP31" width="1200" height="648" loading="lazy"><figcaption><b>Photo 3</b>Palau joins the GROWalition at COP31.</figcaption></figure>
+        <figure class="ph rv d2" data-i="5" data-hd="15p3Modmp4SScAzyGBuC6ZfqL7IkOme42"><img src="/assets/cop31-pakistan.jpg" alt="Pakistan's delegate and Jimi Cohen hold the signed pledge at COP31" width="1200" height="900" loading="lazy"><figcaption><b>Photo 6</b>Pakistan signs on to the GROWalition at COP31.</figcaption></figure>
+        <figure class="ph rv d2" data-i="8" data-hd="1YIfGPswfQ4cJoNNoTZrNRvDpDIZ1XqR4"><img src="/assets/cop31-brazil.jpg" alt="Brazil's delegate and Jimi Cohen at COP31" width="1200" height="653" loading="lazy"><figcaption><b>Photo 9</b>Brazil joins the GROWalition at COP31.</figcaption></figure>
+        <figure class="ph rv d2" data-i="9" data-hd="1eYhcFem8HjmJHQMESM2vCY2bJfgsKrIF"><img src="/assets/cop31-guatemala.jpg" alt="Guatemala's delegate shakes hands with Jimi Cohen, who holds the signed GROWalition pledge, at COP31" width="900" height="1200" loading="lazy"><figcaption><b>Photo 10</b>Guatemala signs on to the GROWalition at COP31.</figcaption></figure>
       </div>
     </div>
     <p class="credit rv">Photos from COP31 in Antalya, Türkiye. Credit: GROWalition. High-resolution files: <a href="https://drive.google.com/drive/folders/14maDHRwSO8MryDEDc1GJ2QBpgXntDohu" target="_blank" rel="noopener">GROWalition COP31 Press Kit</a>.</p>
@@ -510,6 +516,19 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
       </div>
       <div class="press-side">
         <a class="btn btn-hero" href="https://drive.google.com/drive/folders/14maDHRwSO8MryDEDc1GJ2QBpgXntDohu" target="_blank" rel="noopener">Press kit: release and photos <svg><use href="#i-arrow"/></svg></a>
+        <div class="label">Photos, high resolution</div>
+        <ol class="dl-list">
+          <li><a href="https://drive.google.com/uc?export=download&amp;id=1ymWbCoEbOCOBZ3rHcyKV7jpjrtZLXAU5">Republic of the Congo</a></li>
+          <li><a href="https://drive.google.com/uc?export=download&amp;id=1LzBVhqLGHdM3EPENboJKqZFt-0cwBfaa">Papua New Guinea</a></li>
+          <li><a href="https://drive.google.com/uc?export=download&amp;id=1O8OIVUbjXB9dpoLwadU0yEhkDA_w7N_7">Palau</a></li>
+          <li><a href="https://drive.google.com/uc?export=download&amp;id=12M7f9FDwF0wx7Ec2pkdDS3VtFCrseyuW">Seychelles</a></li>
+          <li><a href="https://drive.google.com/uc?export=download&amp;id=1DfD1yjELKVjO8unrav7nLfX1Y-rcv5Nb">Thailand</a></li>
+          <li><a href="https://drive.google.com/uc?export=download&amp;id=15p3Modmp4SScAzyGBuC6ZfqL7IkOme42">Pakistan</a></li>
+          <li><a href="https://drive.google.com/uc?export=download&amp;id=1PJUksNcI51hyfzvBUVBA8V0ygrW8fyou">Venezuela</a></li>
+          <li><a href="https://drive.google.com/uc?export=download&amp;id=1fPUnz9w6OpicIJTUltYfryfpvYbPsqTE">Togo</a></li>
+          <li><a href="https://drive.google.com/uc?export=download&amp;id=1YIfGPswfQ4cJoNNoTZrNRvDpDIZ1XqR4">Brazil</a></li>
+          <li><a href="https://drive.google.com/uc?export=download&amp;id=1eYhcFem8HjmJHQMESM2vCY2bJfgsKrIF">Guatemala</a></li>
+        </ol>
         <div class="label">Media contact</div>
         <p>Jimi Cohen, Founder and CEO, Treegens<br><a href="mailto:jimi@treegens.org?subject=Press%20enquiry%3A%20GROWalition">jimi@treegens.org</a></p>
       </div>
@@ -703,6 +722,7 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
 <dialog id="lb" aria-label="Photo viewer">
   <img id="lb-img" alt="">
   <p id="lb-cap"></p>
+  <p class="lb-dl"><a id="lb-dl" href="#" target="_blank" rel="noopener">Download high resolution</a></p>
   <button class="lb-btn lb-prev" type="button" data-lb="-1" aria-label="Previous photo">‹</button>
   <button class="lb-btn lb-next" type="button" data-lb="1" aria-label="Next photo">›</button>
   <button class="lb-btn lb-x" type="button" data-lb="x" aria-label="Close">×</button>
@@ -716,14 +736,15 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
     <button class="x" type="button" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button>
   </div>
   <form id="form" novalidate>
-    <label>Name<input name="name" required maxlength="100" autocomplete="name"></label>
+    <label>Name<input name="name" required maxlength="100" autocomplete="name" autofocus></label>
     <label>Email<input name="email" type="email" required maxlength="255" autocomplete="email"></label>
     <label id="org-wrap"><span id="org-label" style="color:inherit;font-weight:500"></span><input name="org" maxlength="140" autocomplete="organization"></label>
     <label>Phone / WhatsApp <span>(optional)</span><input name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="+1 555 123 4567"></label>
     <div class="hp" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
     <div class="err" id="err" role="alert" hidden></div>
-    <p class="wait" id="wait" role="status" hidden>Still sending. Our form service can take two minutes or more, so please keep this page open. You can close this box; we will tell you on this page when it has gone.</p>
+    <p class="wait" id="wait" role="status" aria-live="polite"></p>
     <button class="btn btn-hero" type="submit" id="send"></button>
+    <p class="fine" id="pace"></p>
     <p class="fine">We'll only contact you about the GROWalition. Unsubscribe anytime. Prefer email? Write to <a class="mail-alt" href="mailto:jimi@treegens.org">jimi@treegens.org</a>.</p>
   </form>
   <div class="done" id="done" hidden>
@@ -741,7 +762,8 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
     <button class="link" type="button" data-close>Close</button>
   </div>
 </dialog>
-<div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toast-msg"></span><button class="x" type="button" id="toast-x" aria-label="Dismiss">×</button></div>
+<p class="sr-only" id="live" role="status" aria-live="polite"></p>
+<div class="toast" id="toast" hidden><span id="toast-msg"></span><button class="x" type="button" id="toast-x" aria-label="Dismiss">×</button></div>
 
 <script>
 (() => {
@@ -749,6 +771,9 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
   // Sign-ups are emailed to Jimi by FormSubmit (the reply-to is the visitor).
   // ponytail: an inbox is the list; move to a mailing-list tool when sign-ups outgrow it
   const ENDPOINT = 'https://formsubmit.co/ajax/jimi@treegens.org';
+  // Web3Forms answers in about a second; its access key is public by design (it only routes
+  // mail to the inbox it was made for). ../growalition-csp.py fills it in from .env at publish.
+  const WEB3FORMS_KEY = '';
   const DAY = Date.parse('2027-04-22T00:00:00Z');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -865,6 +890,7 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
     const img = shots[cur].querySelector('img');
     $('lb-img').src = img.src; $('lb-img').alt = img.alt;
     $('lb-cap').textContent = shots[cur].querySelector('figcaption').textContent.replace(/^Photo \d+/, '');
+    $('lb-dl').href = 'https://drive.google.com/uc?export=download&id=' + shots[cur].dataset.hd;
   };
   shots.forEach((f, i) => { f.tabIndex = 0; f.setAttribute('role', 'button');
     const open = () => { show(i); lb.showModal(); };
@@ -880,14 +906,13 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
 
   // sign-up dialog
   const dlg = $('dlg'), form = $('form'), err = $('err'), send = $('send');
-  let way = null, current = 0, seq = 0, pending = 0;
+  let way = null, current = 0, seq = 0;
   const mailto = (w, d) => `mailto:jimi@treegens.org?subject=${encodeURIComponent('GROWalition: ' + w.label)}&body=${encodeURIComponent(`${w.label}\nOrganisation: ${d.org || ''}\nName: ${d.name}\nEmail: ${d.email}\nPhone: ${d.phone}`)}`;
   const toast = (html, ok) => {
-    $('toast-msg').innerHTML = html; $('toast').hidden = false;
+    $('toast-msg').innerHTML = html; $('toast').hidden = false; $('live').textContent = $('toast-msg').textContent;
     clearTimeout(toast.t); if (ok) toast.t = setTimeout(() => { $('toast').hidden = true; }, 9000);
   };
   $('toast-x').addEventListener('click', () => { $('toast').hidden = true; });
-  addEventListener('beforeunload', (e) => { if (pending) { e.preventDefault(); e.returnValue = ''; } });
   const open = (key) => {
     way = WAYS.find((w) => w.key === key); current = 0;
     $('dlg-label').textContent = way.label;
@@ -895,7 +920,8 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
     $('dlg-intro').textContent = way.formIntro;
     send.textContent = way.cta;
     $('org-wrap').hidden = !way.org; form.org.required = !!way.org; $('org-label').textContent = way.org || '';
-    form.reset(); form.hidden = false; err.hidden = true; $('wait').hidden = true; send.disabled = false;
+    form.reset(); form.hidden = false; err.hidden = true; $('wait').textContent = ''; send.disabled = false; form.removeAttribute('aria-busy');
+    $('pace').textContent = WEB3FORMS_KEY ? '' : 'Confirmation can take two minutes or more. You can leave once this box says your message is on its way.';
     document.querySelectorAll('#dlg .mail-alt').forEach((a) => { a.href = `mailto:jimi@treegens.org?subject=${encodeURIComponent('GROWalition: ' + way.label)}`; });
     $('done').hidden = true; $('pledge').hidden = true;
     dlg.showModal();
@@ -903,41 +929,42 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-way]'); if (b) open(b.dataset.way); });
   dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
 
+  const post = (url, body, signal) => fetch(url, {
+    method: 'POST', keepalive: true, signal,  // keepalive: the browser finishes it even if the page closes
+    headers: {'Content-Type': 'application/json', Accept: 'application/json'}, body: JSON.stringify(body),
+  }).then((res) => res.json().catch(() => ({})).then((j) => ({ok: res.ok, j})));
+  async function relay(w, d) {
+    const subject = `GROWalition sign-up: ${w.label} (${d.org ? d.org + ', ' : ''}${d.name})`;
+    const fields = {role: w.label, organisation: d.org, name: d.name, email: d.email, phone: d.phone, page: location.href};
+    if (WEB3FORMS_KEY) {
+      try {
+        const r = await post('https://api.web3forms.com/submit', {access_key: WEB3FORMS_KEY, subject, from_name: 'growalition.org', ...fields}, AbortSignal.timeout(20000));
+        if (r.ok && r.j.success === true) return;
+      } catch {}
+    }
+    // FormSubmit: slow (75 to 115 s) but proven to deliver; after 240 s we stop claiming anything.
+    const r = await post(ENDPOINT, {_subject: subject, _template: 'table', ...fields}, AbortSignal.timeout(240000));
+    if (!r.ok || String(r.j.success) !== 'true') throw new Error(r.j.message || 'relay');
+  }
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!form.reportValidity()) return;
     const raw = Object.fromEntries(new FormData(form));
     const d = {name: raw.name.trim(), email: raw.email.trim(), phone: raw.phone.trim(), org: (raw.org || '').trim()};
     const w = way, token = current = ++seq;
-    err.hidden = true; send.disabled = true; send.textContent = 'Sending…';
-    const slow = setTimeout(() => { if (current === token) $('wait').hidden = false; }, 4000);
+    err.hidden = true; send.disabled = true; send.textContent = 'Sending…'; form.setAttribute('aria-busy', 'true');
+    const sending = raw.website ? Promise.resolve() : relay(w, d);  // honeypot: bots fill it, people never see it
+    // Said only once the request is out: the browser now keeps sending it even if the page closes.
+    const slow = setTimeout(() => { if (current === token) $('wait').textContent = 'On its way. Your browser keeps sending this even if you close the page. Confirmation can take two minutes or more and will show here.'; }, 2500);
     let ok = true;
-    pending++;
-    try {
-      if (!raw.website) {  // honeypot: bots fill it, people never see it
-        // The relay has taken 75 to 115 s to answer. Nothing says "sent" until it does;
-        // after 240 s with no answer we say we could not confirm it (keepalive lets it finish).
-        const ctl = new AbortController(), cap = setTimeout(() => ctl.abort(), 240000);
-        const res = await fetch(ENDPOINT, {
-          method: 'POST', keepalive: true, signal: ctl.signal,
-          headers: {'Content-Type': 'application/json', Accept: 'application/json'},
-          body: JSON.stringify({
-            _subject: `GROWalition sign-up: ${w.label} (${d.org ? d.org + ', ' : ''}${d.name})`, _template: 'table',
-            role: w.label, organisation: d.org, name: d.name, email: d.email, phone: d.phone, page: location.href,
-          }),
-        }).finally(() => clearTimeout(cap));
-        const j = await res.json().catch(() => ({}));
-        if (!res.ok || String(j.success) !== 'true') throw new Error(j.message || res.status);
-      }
-    } catch {
-      ok = false;
-    }
-    pending--; clearTimeout(slow);
+    try { await sending; } catch { ok = false; }
+    clearTimeout(slow);
     if (dlg.open && current === token) {  // the same form is still on screen
-      $('wait').hidden = true; send.disabled = false; send.textContent = w.cta;
+      $('wait').textContent = ''; send.disabled = false; send.textContent = w.cta; form.removeAttribute('aria-busy');
       if (ok) return showDone(d.name);
+      err.hidden = false;  // shown first, then filled, so screen readers announce it
       err.innerHTML = `We could not confirm that this was sent. To be sure, <a href="${mailto(w, d)}">email it to jimi@treegens.org</a> or WhatsApp <a href="https://wa.me/254748020142">+254 748 020 142</a> and we'll add you.`;
-      err.hidden = false;
     } else {
       toast(ok ? `Sent. Thank you for your sign-up: ${esc(w.label)}.`
                : `We could not confirm that your sign-up (${esc(w.label)}) was sent. To be sure, <a href="${mailto(w, d)}">email it to jimi@treegens.org</a>.`, ok);
@@ -947,6 +974,7 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
   function showDone(name) {
     form.hidden = true; $('done').hidden = false;
     $('dlg-title').textContent = way.doneTitle || 'See you on Earth Day.';
+    $('dlg-title').tabIndex = -1; $('dlg-title').focus();  // the button that had focus is gone; read the outcome next
     $('dlg-intro').textContent = way.doneIntro || "We've added you to the GROWalition. You'll hear from us soon with everything you need.";
     if (!way.pledge) {
       $('done-p').textContent = "Forward this page to one person who'd want to be part of it. That's how a billion happens.";
