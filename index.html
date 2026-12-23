@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-/zkx75NAhfP8uQ8pcIMjL/IwfhZMNlXjvsEpcwF+SbE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://formsubmit.co data:; form-action 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>1B Tree GROWalition: Plant a billion trees on Earth Day, 22 April 2027</title>
 <meta name="description" content="Twelve nations pledged at COP31 to plant more than one billion trees in 24 hours on Earth Day, 22 April 2027. Kenya is leading the way. Take action.">
 <meta name="author" content="1B Tree GROWalition">
@@ -25,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,900;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600;700&display=swap">
-<link rel="preload" as="image" href="/assets/hero-forest.jpg">
+<link rel="preload" as="image" href="/assets/hero-ethiopia-2025.jpg">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -36,7 +38,7 @@
 <style>
 :root{
   --bg:hsl(110 40% 98%);--fg:hsl(145 55% 10%);--card:#fff;--primary:hsl(140 45% 22%);
-  --on-dark:hsl(110 50% 96%);--glow:hsl(130 55% 42%);--secondary:hsl(135 35% 93%);
+  --on-dark:hsl(110 50% 96%);--glow:hsl(130 55% 42%);--glow-text:hsl(130 55% 30%);--secondary:hsl(135 35% 93%);
   --muted:hsl(145 15% 36%);--accent:hsl(130 55% 55%);--border:hsl(130 25% 86%);--input:hsl(130 25% 88%);
   --night:hsl(150 60% 5%);
   --deep:radial-gradient(ellipse at 70% 30%,hsl(140 45% 22%) 0%,hsl(145 55% 12%) 60%,hsl(150 60% 6%) 100%);
@@ -55,12 +57,13 @@ img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 .wrap{max-width:76rem;margin:0 auto;padding:0 16px}
 @media(min-width:768px){.wrap{padding:0 3rem}}
-.kicker{display:flex;align-items:center;gap:.75rem;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.32em;color:var(--glow);margin-bottom:1rem}
+.kicker{display:flex;align-items:center;gap:.75rem;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.32em;color:var(--glow-text);margin-bottom:1rem}
 .kicker::before{content:"";height:1px;width:2rem;background:currentColor;flex:none}
 .dark .kicker,.band .kicker{color:var(--accent)}
 h2{font-size:clamp(2.3rem,6.2vw,4.75rem);line-height:1.02;letter-spacing:-.03em}
 h2 em,h3 em{font-style:italic;color:var(--glow)}
 .dark h2 em,.band h2 em{color:var(--accent)}
+.act h2 em{color:var(--glow-text)}
 .lead{margin-top:1.5rem;max-width:40rem;font-size:clamp(1.05rem,1.6vw,1.22rem);line-height:1.7;color:var(--muted)}
 .lead strong{color:var(--fg);font-weight:600}
 .dark{background:var(--night);color:var(--on-dark)}
@@ -94,11 +97,15 @@ h2 em,h3 em{font-style:italic;color:var(--glow)}
 .top nav a:hover{color:var(--accent)}
 @media(min-width:900px){.top nav{display:flex}}
 .top .btn{padding:.7rem 1.25rem;font-size:.85rem}
+.top-r{display:flex;align-items:center;gap:1rem}
+.top-press{font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.18em;color:hsl(110 50% 96% / .85);text-decoration:none}
+@media(min-width:900px){.top-press{display:none}}
 
 /* hero */
 .hero{position:relative;height:100vh;height:100svh;min-height:40rem;overflow:hidden;background:var(--night);color:var(--on-dark)}
 .hero-bg{position:absolute;inset:-12% 0 -12%;}
 .hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.5;transform:scale(1.08)}
+@media(max-width:700px){.hero-bg img{object-position:18% 50%;opacity:.38}}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,hsl(192 75% 6% / .7) 0%,hsl(190 70% 10% / .35) 45%,hsl(150 60% 5% / 1) 100%)}
 .hero::after{content:"";position:absolute;inset:0;z-index:1;opacity:.5;background-image:radial-gradient(circle at 1px 1px,hsl(0 0% 100% / .07) 1px,transparent 0);background-size:38px 38px}
 .glow{position:absolute;z-index:1;width:60vw;height:60vw;max-width:46rem;max-height:46rem;right:-12vw;top:8vh;border-radius:50%;background:radial-gradient(circle,hsl(130 55% 55% / .22),transparent 65%);filter:blur(10px)}
@@ -186,6 +193,14 @@ h1 .w>span{display:inline-block;animation:rise 1.2s var(--ease) both}
 .ph figcaption b{display:block;font-size:.6rem;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin-bottom:.3rem}
 .credit{margin-top:2rem;font-size:.85rem;color:hsl(110 50% 96% / .55)}
 .credit a{color:var(--accent);text-underline-offset:3px}
+.press{margin-top:4rem;display:grid;gap:2rem;border:1px solid hsl(110 50% 96% / .14);border-radius:1.75rem;background:hsl(110 50% 96% / .04);padding:2rem 1.5rem}
+@media(min-width:900px){.press{grid-template-columns:1.6fr 1fr;padding:2.5rem}}
+.press h3{font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.1}
+.press ul{margin:1.25rem 0 0;padding-left:1.1rem;display:grid;gap:.6rem;line-height:1.6;color:hsl(110 50% 96% / .8)}
+.press-side{display:flex;flex-direction:column;align-items:flex-start;gap:1rem}
+.press-side .label{margin-top:.75rem;color:var(--accent)}
+.press-side p{line-height:1.6;color:hsl(110 50% 96% / .8)}
+.press-side a:not(.btn){color:var(--accent);text-underline-offset:3px}
 
 /* lightbox */
 #lb{width:min(92vw,72rem);max-width:none;max-height:92vh;padding:0;border:0;background:transparent;overflow:visible}
@@ -208,7 +223,7 @@ h1 .w>span{display:inline-block;animation:rise 1.2s var(--ease) both}
 .fcard .stat small{font:500 1rem var(--sans);letter-spacing:0;color:var(--muted);margin-left:.4rem}
 .fcard h3{font-size:1.6rem}
 .fcard p{line-height:1.7;color:var(--muted)}
-.fcard .tag{font-size:.65rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--glow)}
+.fcard .tag{font-size:.65rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--glow-text)}
 .fcard.dk{background:var(--deep);color:var(--on-dark);border-color:transparent;justify-content:flex-end}
 .fcard.dk p{color:hsl(110 50% 96% / .75)}
 .fcard.dk .stat,.fcard.dk .tag{color:var(--accent)}
@@ -253,7 +268,15 @@ h1 .w>span{display:inline-block;animation:rise 1.2s var(--ease) both}
 
 /* take action */
 .act{background:var(--secondary)}
-.ways{display:grid;gap:1.25rem;margin-top:4rem}
+.ways{display:grid;gap:1.25rem;margin-top:1.25rem}
+.join{margin-top:4rem;border-radius:1.75rem;background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow-soft);padding:2rem 1.5rem}
+@media(min-width:768px){.join{padding:2.5rem}}
+.join h3{font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.1}
+.join ol{list-style:none;margin:2rem 0;padding:0;display:grid;gap:1.5rem}
+@media(min-width:900px){.join ol{grid-template-columns:repeat(3,1fr)}}
+.join li b{display:flex;width:2.25rem;height:2.25rem;align-items:center;justify-content:center;border-radius:999px;background:var(--mint);color:var(--primary);font-weight:700}
+.join h4{margin-top:.8rem;font:600 1.1rem/1.3 var(--sans);letter-spacing:0}
+.join li p{margin-top:.4rem;line-height:1.6;color:var(--muted)}
 @media(min-width:768px){.ways{grid-template-columns:1fr 1fr}}
 .way{position:relative;overflow:hidden;display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:2.25rem;border:1px solid var(--border);border-radius:1.75rem;background:var(--card);box-shadow:var(--shadow-soft);transition:translate .5s var(--ease),box-shadow .5s var(--ease),border-color .5s,opacity 1s var(--ease),transform 1s var(--ease)}
 .way:hover{translate:0 -6px;box-shadow:var(--shadow-glow);border-color:var(--accent)}
@@ -274,7 +297,7 @@ h1 .w>span{display:inline-block;animation:rise 1.2s var(--ease) both}
 /* about + footer */
 .about{display:grid;gap:2.5rem}
 @media(min-width:900px){.about{grid-template-columns:repeat(3,1fr)}}
-.label{font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.25em;color:var(--glow)}
+.label{font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.25em;color:var(--glow-text)}
 .about p{margin-top:.8rem;line-height:1.7;color:var(--muted)}
 .about a,.sources a{color:var(--primary);text-underline-offset:3px}
 .sources{margin-top:3.5rem;border-top:1px solid var(--border);padding-top:1.5rem}
@@ -345,15 +368,15 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
   <div class="wrap top-in">
     <a href="#"><img src="/assets/logo.png" alt="1B Tree GROWalition" width="320" height="240"></a>
     <nav aria-label="Sections">
-      <a href="#nations">Nations</a><a href="#cop31">COP31</a><a href="#story">Story</a><a href="#why">Why one day</a>
+      <a href="#nations">Nations</a><a href="#cop31">COP31</a><a href="#story">Story</a><a href="#join">For governments</a><a href="#press">Press</a>
     </nav>
-    <a class="btn btn-hero" href="#act">Join the day</a>
+    <div class="top-r"><a class="top-press" href="#press">Press</a><a class="btn btn-hero" href="#act">Join the day</a></div>
   </div>
 </header>
 
 <main>
 <section class="hero">
-  <div class="hero-bg" data-speed="0.35"><img src="/assets/hero-forest.jpg" alt="" width="1920" height="1080" fetchpriority="high"></div>
+  <div class="hero-bg" data-speed="0.35"><img src="/assets/hero-ethiopia-2025.jpg" alt="Jimi Cohen with planters holding seedlings on a hillside in Ethiopia, Green Legacy planting day, 31 July 2025" width="1920" height="1080" fetchpriority="high"></div>
   <div class="glow" data-speed="-0.15"></div>
   <div class="wrap hero-in" data-speed="-0.12" data-fade>
     <div class="kicker fade">22 April 2027 · Earth Day · The biggest tree planting day in history</div>
@@ -406,7 +429,7 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
 <section id="nations" class="pad" style="padding-top:0">
   <div class="wrap">
     <div class="kicker rv">The twelve nations</div>
-    <h2 class="rv d1">Three continents. <em>One</em> day.</h2>
+    <h2 class="rv d1">Three regions. <em>One</em> day.</h2>
     <div class="nations">
       <div class="nation lead-n rv"><div class="f" aria-hidden="true">🇰🇪</div><h4>Kenya</h4><small>Founding nation · Africa</small></div>
       <div class="nation rv d1"><div class="f" aria-hidden="true">🇨🇬</div><h4>Republic of the Congo</h4><small>Africa</small></div>
@@ -429,7 +452,7 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
 </section>
 
 <section class="band" aria-label="Eleven governments joined Kenya at COP31">
-  <div class="band-bg" data-speed="0.22"><img src="/assets/cop31-thailand.jpg" alt="" width="1200" height="900" loading="lazy"></div>
+  <div class="band-bg" data-speed="0.22"><img src="/assets/cop31-thailand.jpg" alt="Thailand's delegation with Jimi Cohen at the Thailand pavilion, COP31" width="1200" height="900" loading="lazy"></div>
   <div class="wrap">
     <div class="kicker rv">Signed at COP31</div>
     <h2 class="rv d1">Eleven governments joined <em>Kenya</em>.</h2>
@@ -460,6 +483,24 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
       </div>
     </div>
     <p class="credit rv">Photos from COP31 in Antalya, Türkiye. Credit: GROWalition. High-resolution files: <a href="https://drive.google.com/drive/folders/14maDHRwSO8MryDEDc1GJ2QBpgXntDohu" target="_blank" rel="noopener">GROWalition COP31 Press Kit</a>.</p>
+    <div class="press rv" id="press">
+      <div>
+        <div class="kicker">For journalists</div>
+        <h3>Facts, photos and a contact.</h3>
+        <ul>
+          <li>Twelve nations pledged at COP31 in Antalya, Türkiye, to plant together on Earth Day, 22 April 2027, aiming for more than one billion trees in 24 hours.</li>
+          <li>There has never been one billion trees planted in a single day.</li>
+          <li>Kenya is the founding nation. The Kenya Scouts Association has pledged its 4.4 million members to plant on the day.</li>
+          <li>The GROWalition began in Kenya with climate champion Truphena Muthoni and Jimi Cohen, and is convened by Treegens.</li>
+          <li>The goal was inspired by Ethiopia: 805.3 million seedlings in a single day on 3 August 2026, as announced by Prime Minister Abiy Ahmed.</li>
+        </ul>
+      </div>
+      <div class="press-side">
+        <a class="btn btn-hero" href="https://drive.google.com/drive/folders/14maDHRwSO8MryDEDc1GJ2QBpgXntDohu" target="_blank" rel="noopener">Press kit: release and photos <svg><use href="#i-arrow"/></svg></a>
+        <div class="label">Media contact</div>
+        <p>Jimi Cohen, Founder and CEO, Treegens<br><a href="mailto:jimi@treegens.org?subject=Press%20enquiry%3A%20GROWalition">jimi@treegens.org</a></p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -496,12 +537,12 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
 </section>
 
 <section class="band" aria-label="Inspired by Ethiopia">
-  <div class="band-bg" data-speed="0.22"><img src="/assets/ethiopia-2025.jpg" alt="" width="1200" height="672" loading="lazy"></div>
+  <div class="band-bg" data-speed="0.22"><img src="/assets/ethiopia-2025.jpg" alt="A Green Legacy planting day in Ethiopia in 2025, with the national flag and a 700 million seedlings banner" width="1200" height="672" loading="lazy"></div>
   <div class="wrap">
     <div class="kicker rv">Inspired by Ethiopia</div>
     <span class="big rv d1" data-count="805.3" data-dec="1" data-suffix="M">805.3M</span>
     <p class="rv d2">On 3 August 2026, Prime Minister Abiy Ahmed announced that more than 26 million Ethiopians had planted 805.3 million seedlings in a single day, an unofficial world record. The GROWalition's goal was inspired by Ethiopia.</p>
-    <small class="rv d3">Announced figure, not independently verified</small>
+    <small class="rv d3">Announced figure, not independently verified · Photo: Green Legacy planting day, Ethiopia, 2025</small>
   </div>
 </section>
 
@@ -512,9 +553,9 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
     <div class="tl" id="tl">
       <div class="tl-line"><div class="tl-fill" id="tl-fill"></div></div>
       <ol>
-        <li class="rv"><b>2019</b><h4>Ethiopia plants 354M trees</h4><p>In a single day, mobilising 23M citizens.</p></li>
+        <li class="rv"><b>29 July 2019</b><h4>Ethiopia plants more than 350 million trees</h4><p>353.6 million seedlings in 12 hours, as announced by the Ethiopian government.</p></li>
         <li class="rv"><b>April 2024 · Earth Day</b><h4>30,469 mangroves in 24 hours</h4><p>Jimi Cohen sets the world record in Kwale County, Kenya.</p></li>
-        <li class="rv"><b>31 July 2025</b><h4>Ethiopia's Green Legacy: 714.7 million trees</h4><p>Planted in a single day, with 29 million participants.</p></li>
+        <li class="rv"><b>31 July 2025</b><h4>Ethiopia's Green Legacy: 714.7 million seedlings</h4><p>Planted in a single day, as confirmed by Ethiopia's Minister of Agriculture.</p></li>
         <li class="rv"><b>January 2026</b><h4>A 72-hour tree hug</h4><p>Truphena Muthoni sets the world record for the longest marathon hugging a tree.</p></li>
         <li class="rv"><b>26 July 2026</b><h4>4,124 people plant mangroves at once</h4><p>Truphena and Jimi join the Kenya Scouts Association at Jomvu, Mombasa, for the world record for the most people planting mangrove trees simultaneously.</p></li>
         <li class="rv"><b>3 August 2026</b><h4>Ethiopia: 805.3 million seedlings</h4><p>More than 26 million Ethiopians plant in a single day, as announced by Prime Minister Abiy Ahmed.</p></li>
@@ -555,6 +596,16 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
     <div class="kicker rv">What happens next</div>
     <h2 class="rv d1">One day. <em>Four ways</em> in.</h2>
     <p class="lead rv d2">Between now and Earth Day, the GROWalition will work with each government on seedlings, planting sites and volunteers, so that every nation plants within the same 24 hours on 22 April 2027. More governments, cities, companies, schools and community groups are invited to join.</p>
+    <div class="join rv" id="join">
+      <div class="kicker">For governments and organisations</div>
+      <h3>How a nation or organisation joins.</h3>
+      <ol>
+        <li><b>1</b><h4>Tell us who you are</h4><p>Send the short form, or book a call with the GROWalition team.</p></li>
+        <li><b>2</b><h4>A confidential briefing</h4><p>Our partnerships lead reaches out personally within 24 hours to schedule it.</p></li>
+        <li><b>3</b><h4>Plan the day together</h4><p>The GROWalition works with each government on seedlings, planting sites and volunteers, so every nation plants within the same 24 hours on 22 April 2027.</p></li>
+      </ol>
+      <div class="ctas"><button class="btn btn-hero" type="button" data-way="partner">Start the conversation <svg><use href="#i-arrow"/></svg></button><a class="btn btn-outline" href="https://calendly.com/growalition/1b-tree-growalition" target="_blank" rel="noopener">Book a call</a></div>
+    </div>
     <div class="ways" id="ways"></div>
     <div class="call rv">
       <div><h3>Rather talk it through?</h3><p>Book a call with the GROWalition team.</p></div>
@@ -586,6 +637,8 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
         <li>Jimi Cohen originally broke the record in April 2024, planting 30,469 mangroves in 24 hours in Kwale County, Kenya. Antoine Moses then raised it to 47,460 mangroves in Mombasa on 30 April 2026, the figure currently listed. Cohen's 56,018-mangrove attempt at Shimoni, Kenya, on 2 to 3 November 2026 is under official review.</li>
         <li>Truphena Muthoni's 72-hour hug is the recognised record for the longest marathon hugging a tree. Her previous record was 48 hours, set in February 2025.</li>
         <li>Cohen and Muthoni joined the Kenya Scouts Association at Jomvu, Mombasa, on 26 July 2026, when 4,124 people set the record for the most people planting mangrove trees simultaneously.</li>
+        <li><a href="https://www.aljazeera.com/news/2019/7/30/ethiopia-plants-more-than-350-million-trees-in-a-day" target="_blank" rel="noopener">Ethiopia plants more than 350 million trees in a day</a>, Al Jazeera, 30 July 2019</li>
+        <li><a href="https://allafrica.com/stories/202508010061.html" target="_blank" rel="noopener">Record-Breaking 714.7 Million Saplings Planted Across Ethiopia in Just 12 Hours</a>, allAfrica, 1 August 2025</li>
         <li><a href="https://allafrica.com/stories/202608040071.html" target="_blank" rel="noopener">Ethiopia Plants Over 805 Million Seedlings in Single Day</a>, allAfrica, 4 August 2026</li>
         <li><a href="https://www.yahoo.com/news/articles/look-kenya-activist-breaks-world-190530895.html" target="_blank" rel="noopener">Kenya activist breaks world record by hugging tree for 72 hours</a>, UPI via Yahoo News, 26 January 2026</li>
         <li><a href="https://allafrica.com/stories/202602100090.html" target="_blank" rel="noopener">Is Kenya On Course to Plant 15 Billion Trees?</a>, allAfrica, 10 February 2026</li>
@@ -650,15 +703,16 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
   <form id="form" novalidate>
     <label>Name<input name="name" required maxlength="100" autocomplete="name"></label>
     <label>Email<input name="email" type="email" required maxlength="255" autocomplete="email"></label>
+    <label id="org-wrap"><span id="org-label" style="color:inherit;font-weight:500"></span><input name="org" maxlength="140" autocomplete="organization"></label>
     <label>Phone / WhatsApp <span>(optional)</span><input name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="+1 555 123 4567"></label>
     <div class="hp" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
-    <div class="err" id="err" hidden></div>
+    <div class="err" id="err" role="alert" hidden></div>
     <button class="btn btn-hero" type="submit" id="send"></button>
     <p class="fine">We'll only contact you about the GROWalition. Unsubscribe anytime.</p>
   </form>
   <div class="done" id="done" hidden>
     <div class="tick"><svg><use href="#i-check"/></svg></div>
-    <p id="done-p"></p>
+    <p id="done-p" role="status"></p>
     <div class="pledge" id="pledge" hidden>
       <img id="pledge-img" alt="Your pledge graphic">
       <div class="pledge-btns">
@@ -688,15 +742,15 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
     {key: 'mobilizer', icon: 'users', label: 'I lead a community', headline: 'Mobilise your community.',
      description: 'Schools, faith groups, sports clubs, scout troops, neighbourhood circles. Get the toolkit to bring 50, 500 or 5,000 of your people to plant together.',
      cta: 'Get the mobiliser toolkit', formTitle: "Let's mobilise your community.",
-     formIntro: "We'll send the organiser playbook, posters, and a coordinator from your region will reach out within 48 hours.", pledge: 'rally'},
+     formIntro: "We'll send the organiser playbook, posters, and a coordinator from your region will reach out within 48 hours.", pledge: 'rally', org: 'Community or organisation, and country'},
     {key: 'partner', icon: 'landmark', label: 'I represent a government / NGO', headline: 'Bring your country in.',
      description: 'Eleven governments joined Kenya at COP31, and talks with more are under way. Add yours. Government agencies, ministries, and large NGOs get a direct briefing and onboarding into the GROWalition coordination network.',
      cta: 'Open a partnership conversation', formTitle: "Let's get your country involved.",
-     formIntro: 'Our partnerships lead will reach out personally within 24 hours to schedule a confidential briefing.'},
+     formIntro: 'Our partnerships lead will reach out personally within 24 hours to schedule a confidential briefing.', org: 'Government, ministry or organisation, and country'},
     {key: 'sponsor', icon: 'award', label: 'I want to sponsor', headline: 'Sponsor the moment.',
-     description: 'Title, Presenting, Forest, Tree and Sapling tiers from $15K to $1M+. Founding sponsors lock 2027 pricing for life. Apply by 31 January 2027.',
+     description: 'Title, Presenting, Forest, Tree and Sapling tiers from $15K to $1M+.' + (Date.now() < Date.parse('2027-02-01T00:00:00Z') ? ' Founding sponsors lock 2027 pricing for life. Apply by 31 January 2027.' : ''),
      cta: 'Request the sponsor proposal', formTitle: 'Become a Founding Sponsor.',
-     formIntro: "We'll send the full proposal and book a 20-minute call to walk through tier fit and category exclusivity."},
+     formIntro: "We'll send the full proposal and book a 20-minute call to walk through tier fit and category exclusivity.", org: 'Company or organisation'},
   ];
   const PLEDGES = {
     plant: {line: 'I pledge to plant a tree', sub: 'on Earth Day, April 22 2027',
@@ -807,18 +861,19 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
     $('dlg-title').textContent = way.formTitle;
     $('dlg-intro').textContent = way.formIntro;
     send.textContent = way.cta;
+    $('org-wrap').hidden = !way.org; form.org.required = !!way.org; $('org-label').textContent = way.org || '';
     form.reset(); form.hidden = false; err.hidden = true;
     $('done').hidden = true; $('pledge').hidden = true;
     dlg.showModal();
   };
-  $('ways').addEventListener('click', (e) => { const b = e.target.closest('[data-way]'); if (b) open(b.dataset.way); });
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-way]'); if (b) open(b.dataset.way); });
   dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!form.reportValidity()) return;
     const d = Object.fromEntries(new FormData(form));
-    const name = d.name.trim();
+    const name = d.name.trim(), org = (d.org || '').trim();
     err.hidden = true; send.disabled = true; send.textContent = 'Sending…';
     try {
       if (!d.website) {  // honeypot: bots fill it, people never see it
@@ -826,8 +881,8 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
           method: 'POST', keepalive: true,
           headers: {'Content-Type': 'application/json', Accept: 'application/json'},
           body: JSON.stringify({
-            _subject: `GROWalition sign-up: ${way.label} (${name})`, _template: 'table',
-            role: way.label, name, email: d.email.trim(), phone: d.phone.trim(), page: location.href,
+            _subject: `GROWalition sign-up: ${way.label} (${org ? org + ', ' : ''}${name})`, _template: 'table',
+            role: way.label, organisation: org, name, email: d.email.trim(), phone: d.phone.trim(), page: location.href,
           }),
         }).then(async (res) => {
           const j = await res.json().catch(() => ({}));
@@ -840,7 +895,7 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
       }
       showDone(name);
     } catch {
-      const body = encodeURIComponent(`${way.label}\nName: ${name}\nEmail: ${d.email}\nPhone: ${d.phone}`);
+      const body = encodeURIComponent(`${way.label}\nOrganisation: ${org}\nName: ${name}\nEmail: ${d.email}\nPhone: ${d.phone}`);
       err.innerHTML = `That didn't go through. Please email <a href="mailto:jimi@treegens.org?subject=${encodeURIComponent('GROWalition: ' + way.label)}&body=${body}">jimi@treegens.org</a> or WhatsApp <a href="https://wa.me/254748020142">+254 748 020 142</a> and we'll add you.`;
       err.hidden = false;
     } finally {
