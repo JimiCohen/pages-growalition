@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-/zkx75NAhfP8uQ8pcIMjL/IwfhZMNlXjvsEpcwF+SbE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://formsubmit.co data:; form-action 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-IrFQUpPFFwFZOxAevcw5+rdfh9E3pp7KuWArUKbF6SI='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://formsubmit.co data:; form-action 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>1B Tree GROWalition: Plant a billion trees on Earth Day, 22 April 2027</title>
 <meta name="description" content="Twelve nations pledged at COP31 to plant more than one billion trees in 24 hours on Earth Day, 22 April 2027. Kenya is leading the way. Take action.">
@@ -24,10 +24,11 @@
 <meta name="twitter:title" content="1B Tree GROWalition: Plant a billion trees on Earth Day, 22 April 2027">
 <meta name="twitter:description" content="Twelve nations pledged at COP31 to plant more than one billion trees in 24 hours on Earth Day, 22 April 2027. Kenya is leading the way. Take action.">
 <meta name="twitter:image" content="https://growalition.org/assets/og.jpg?v=12">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,900;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600;700&display=swap">
-<link rel="preload" as="image" href="/assets/hero-ethiopia-2025.jpg">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fraunces-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fraunces-italic-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/hero-ethiopia-2025-phone.jpg" media="(max-width:700px)">
+<link rel="preload" as="image" href="/assets/hero-ethiopia-2025.jpg" media="(min-width:701px)">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -36,6 +37,9 @@
 ]}
 </script>
 <style>
+@font-face{font-family:Fraunces;font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/fraunces-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:Fraunces;font-style:italic;font-weight:100 900;font-display:swap;src:url(/assets/fonts/fraunces-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 :root{
   --bg:hsl(110 40% 98%);--fg:hsl(145 55% 10%);--card:#fff;--primary:hsl(140 45% 22%);
   --on-dark:hsl(110 50% 96%);--glow:hsl(130 55% 42%);--glow-text:hsl(130 55% 30%);--secondary:hsl(135 35% 93%);
@@ -105,7 +109,8 @@ h2 em,h3 em{font-style:italic;color:var(--glow)}
 .hero{position:relative;height:100vh;height:100svh;min-height:40rem;overflow:hidden;background:var(--night);color:var(--on-dark)}
 .hero-bg{position:absolute;inset:-12% 0 -12%;}
 .hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.5;transform:scale(1.08)}
-@media(max-width:700px){.hero-bg img{object-position:18% 50%;opacity:.38}}
+.hero-bg picture{display:block;width:100%;height:100%}
+@media(max-width:700px){.hero-bg img{opacity:.38}}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,hsl(192 75% 6% / .7) 0%,hsl(190 70% 10% / .35) 45%,hsl(150 60% 5% / 1) 100%)}
 .hero::after{content:"";position:absolute;inset:0;z-index:1;opacity:.5;background-image:radial-gradient(circle at 1px 1px,hsl(0 0% 100% / .07) 1px,transparent 0);background-size:38px 38px}
 .glow{position:absolute;z-index:1;width:60vw;height:60vw;max-width:46rem;max-height:46rem;right:-12vw;top:8vh;border-radius:50%;background:radial-gradient(circle,hsl(130 55% 55% / .22),transparent 65%);filter:blur(10px)}
@@ -277,6 +282,9 @@ h1 .w>span{display:inline-block;animation:rise 1.2s var(--ease) both}
 .join li b{display:flex;width:2.25rem;height:2.25rem;align-items:center;justify-content:center;border-radius:999px;background:var(--mint);color:var(--primary);font-weight:700}
 .join h4{margin-top:.8rem;font:600 1.1rem/1.3 var(--sans);letter-spacing:0}
 .join li p{margin-top:.4rem;line-height:1.6;color:var(--muted)}
+.join-lead{margin-top:1rem;max-width:44rem;line-height:1.7;color:var(--muted)}
+.join a:not(.btn){color:var(--primary);text-underline-offset:3px}
+.join-note{margin-bottom:1.5rem;font-size:.9rem;color:var(--muted)}
 @media(min-width:768px){.ways{grid-template-columns:1fr 1fr}}
 .way{position:relative;overflow:hidden;display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:2.25rem;border:1px solid var(--border);border-radius:1.75rem;background:var(--card);box-shadow:var(--shadow-soft);transition:translate .5s var(--ease),box-shadow .5s var(--ease),border-color .5s,opacity 1s var(--ease),transform 1s var(--ease)}
 .way:hover{translate:0 -6px;box-shadow:var(--shadow-glow);border-color:var(--accent)}
@@ -336,6 +344,11 @@ input{display:block;width:100%;margin-top:.375rem;font:1rem var(--sans);color:va
 input:focus{outline:2px solid var(--glow);outline-offset:1px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .fine{text-align:center;font-size:.7rem;line-height:1.6;color:var(--muted)}
+.fine a{color:var(--primary)}
+.wait{border-radius:.75rem;background:var(--secondary);padding:.75rem 1rem;font-size:.85rem;line-height:1.5;color:var(--fg)}
+.toast{position:fixed;z-index:60;left:50%;bottom:1rem;transform:translateX(-50%);width:min(30rem,calc(100vw - 2rem));display:flex;align-items:flex-start;gap:.75rem;border-radius:1rem;background:var(--night);color:var(--on-dark);padding:1rem 1rem 1rem 1.25rem;box-shadow:var(--shadow-deep);font-size:.9rem;line-height:1.5}
+.toast a{color:var(--accent)}
+.toast .x{position:static;flex:none}
 .err{border-radius:.75rem;background:hsl(0 75% 52% / .08);color:hsl(0 65% 38%);padding:.75rem 1rem;font-size:.875rem;line-height:1.5}
 .done{display:flex;flex-direction:column;align-items:center;gap:1.25rem;padding:2rem 1.75rem;text-align:center}
 .tick{display:flex;width:3.5rem;height:3.5rem;align-items:center;justify-content:center;border-radius:999px;background:var(--mint);color:var(--primary);box-shadow:var(--shadow-glow)}
@@ -366,7 +379,7 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
 
 <header class="top" id="top">
   <div class="wrap top-in">
-    <a href="#"><img src="/assets/logo.png" alt="1B Tree GROWalition" width="320" height="240"></a>
+    <a href="#"><img src="/assets/logo.png" alt="1B Tree GROWalition" width="214" height="161"></a>
     <nav aria-label="Sections">
       <a href="#nations">Nations</a><a href="#cop31">COP31</a><a href="#story">Story</a><a href="#join">For governments</a><a href="#press">Press</a>
     </nav>
@@ -376,7 +389,7 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
 
 <main>
 <section class="hero">
-  <div class="hero-bg" data-speed="0.35"><img src="/assets/hero-ethiopia-2025.jpg" alt="Jimi Cohen with planters holding seedlings on a hillside in Ethiopia, Green Legacy planting day, 31 July 2025" width="1920" height="1080" fetchpriority="high"></div>
+  <div class="hero-bg" data-speed="0.35"><picture><source media="(max-width:700px)" srcset="/assets/hero-ethiopia-2025-phone.jpg" width="480" height="864"><img src="/assets/hero-ethiopia-2025.jpg" alt="Jimi Cohen with planters holding seedlings on a hillside in Ethiopia, Green Legacy planting day, 31 July 2025" width="1920" height="1080" fetchpriority="high"></picture></div>
   <div class="glow" data-speed="-0.15"></div>
   <div class="wrap hero-in" data-speed="-0.12" data-fade>
     <div class="kicker fade">22 April 2027 · Earth Day · The biggest tree planting day in history</div>
@@ -394,7 +407,7 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
       </div>
       <div class="ctas">
         <a class="btn btn-hero" href="#act">Take action <svg><use href="#i-arrow"/></svg></a>
-        <a class="btn btn-ghost" href="#cop31">See the COP31 pledges</a>
+        <a class="btn btn-ghost" href="#join">For governments</a>
       </div>
     </div>
   </div>
@@ -599,11 +612,13 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
     <div class="join rv" id="join">
       <div class="kicker">For governments and organisations</div>
       <h3>How a nation or organisation joins.</h3>
+      <p class="join-lead">At COP31, eleven governments joined Kenya in pledging to plant trees together on Earth Day, 22 April 2027, all within the same 24 hours. Talks with more governments are under way.</p>
       <ol>
-        <li><b>1</b><h4>Tell us who you are</h4><p>Send the short form, or book a call with the GROWalition team.</p></li>
+        <li><b>1</b><h4>Get in touch</h4><p>Send the short form or book a call. To write directly: <a href="mailto:jimi@treegens.org?subject=Government%20enquiry%3A%20GROWalition">jimi@treegens.org</a>, Jimi Cohen, Founder and CEO of Treegens, which convenes the GROWalition.</p></li>
         <li><b>2</b><h4>A confidential briefing</h4><p>Our partnerships lead reaches out personally within 24 hours to schedule it.</p></li>
-        <li><b>3</b><h4>Plan the day together</h4><p>The GROWalition works with each government on seedlings, planting sites and volunteers, so every nation plants within the same 24 hours on 22 April 2027.</p></li>
+        <li><b>3</b><h4>Pledge and plan the day</h4><p>Between now and Earth Day, the GROWalition works with each government on seedlings, planting sites and volunteers, so every nation plants within the same 24 hours.</p></li>
       </ol>
+      <p class="join-note">Read the full COP31 press release and photos in the <a href="https://drive.google.com/drive/folders/14maDHRwSO8MryDEDc1GJ2QBpgXntDohu" target="_blank" rel="noopener">press kit</a>.</p>
       <div class="ctas"><button class="btn btn-hero" type="button" data-way="partner">Start the conversation <svg><use href="#i-arrow"/></svg></button><a class="btn btn-outline" href="https://calendly.com/growalition/1b-tree-growalition" target="_blank" rel="noopener">Book a call</a></div>
     </div>
     <div class="ways" id="ways"></div>
@@ -663,7 +678,7 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
 <footer>
   <div class="wrap foot">
     <div>
-      <img src="/assets/logo.png" alt="1B Tree GROWalition logo" width="320" height="240" loading="lazy">
+      <img src="/assets/logo.png" alt="1B Tree GROWalition logo" width="214" height="161" loading="lazy">
       <div class="fq">"Like the four-minute mile,<br><em>but for the planet.</em>"</div>
       <div class="dim">Jimi Cohen, Founder and CEO, Treegens · World record breaker</div>
     </div>
@@ -707,8 +722,9 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
     <label>Phone / WhatsApp <span>(optional)</span><input name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="+1 555 123 4567"></label>
     <div class="hp" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
     <div class="err" id="err" role="alert" hidden></div>
+    <p class="wait" id="wait" role="status" hidden>Still sending. Our form service can take up to two minutes, so please keep this page open. You can close this box; we will tell you on this page when it has gone.</p>
     <button class="btn btn-hero" type="submit" id="send"></button>
-    <p class="fine">We'll only contact you about the GROWalition. Unsubscribe anytime.</p>
+    <p class="fine">We'll only contact you about the GROWalition. Unsubscribe anytime. Prefer email? Write to <a class="mail-alt" href="mailto:jimi@treegens.org">jimi@treegens.org</a>.</p>
   </form>
   <div class="done" id="done" hidden>
     <div class="tick"><svg><use href="#i-check"/></svg></div>
@@ -721,9 +737,11 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
       </div>
       <div class="social" id="social">or post to</div>
     </div>
+    <p class="fine">Questions, or no reply yet? Write to <a class="mail-alt" href="mailto:jimi@treegens.org">jimi@treegens.org</a>.</p>
     <button class="link" type="button" data-close>Close</button>
   </div>
 </dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toast-msg"></span><button class="x" type="button" id="toast-x" aria-label="Dismiss">×</button></div>
 
 <script>
 (() => {
@@ -746,11 +764,13 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
     {key: 'partner', icon: 'landmark', label: 'I represent a government / NGO', headline: 'Bring your country in.',
      description: 'Eleven governments joined Kenya at COP31, and talks with more are under way. Add yours. Government agencies, ministries, and large NGOs get a direct briefing and onboarding into the GROWalition coordination network.',
      cta: 'Open a partnership conversation', formTitle: "Let's get your country involved.",
-     formIntro: 'Our partnerships lead will reach out personally within 24 hours to schedule a confidential briefing.', org: 'Government, ministry or organisation, and country'},
+     formIntro: 'Our partnerships lead will reach out personally within 24 hours to schedule a confidential briefing.',
+     doneTitle: 'Thank you. We have your message.', doneIntro: 'Our partnerships lead will reach out personally within 24 hours to schedule a confidential briefing.', org: 'Government, ministry or organisation, and country'},
     {key: 'sponsor', icon: 'award', label: 'I want to sponsor', headline: 'Sponsor the moment.',
      description: 'Title, Presenting, Forest, Tree and Sapling tiers from $15K to $1M+.' + (Date.now() < Date.parse('2027-02-01T00:00:00Z') ? ' Founding sponsors lock 2027 pricing for life. Apply by 31 January 2027.' : ''),
      cta: 'Request the sponsor proposal', formTitle: 'Become a Founding Sponsor.',
-     formIntro: "We'll send the full proposal and book a 20-minute call to walk through tier fit and category exclusivity.", org: 'Company or organisation'},
+     formIntro: "We'll send the full proposal and book a 20-minute call to walk through tier fit and category exclusivity.",
+     doneTitle: 'Thank you. We have your request.', doneIntro: "We'll send the full proposal and book a 20-minute call to walk through tier fit and category exclusivity.", org: 'Company or organisation'},
   ];
   const PLEDGES = {
     plant: {line: 'I pledge to plant a tree', sub: 'on Earth Day, April 22 2027',
@@ -854,15 +874,23 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
 
   // sign-up dialog
   const dlg = $('dlg'), form = $('form'), err = $('err'), send = $('send');
-  let way = null;
+  let way = null, current = 0, seq = 0, pending = 0;
+  const mailto = (w, d) => `mailto:jimi@treegens.org?subject=${encodeURIComponent('GROWalition: ' + w.label)}&body=${encodeURIComponent(`${w.label}\nOrganisation: ${d.org || ''}\nName: ${d.name}\nEmail: ${d.email}\nPhone: ${d.phone}`)}`;
+  const toast = (html, ok) => {
+    $('toast-msg').innerHTML = html; $('toast').hidden = false;
+    clearTimeout(toast.t); if (ok) toast.t = setTimeout(() => { $('toast').hidden = true; }, 9000);
+  };
+  $('toast-x').addEventListener('click', () => { $('toast').hidden = true; });
+  addEventListener('beforeunload', (e) => { if (pending) { e.preventDefault(); e.returnValue = ''; } });
   const open = (key) => {
-    way = WAYS.find((w) => w.key === key);
+    way = WAYS.find((w) => w.key === key); current = 0;
     $('dlg-label').textContent = way.label;
     $('dlg-title').textContent = way.formTitle;
     $('dlg-intro').textContent = way.formIntro;
     send.textContent = way.cta;
     $('org-wrap').hidden = !way.org; form.org.required = !!way.org; $('org-label').textContent = way.org || '';
-    form.reset(); form.hidden = false; err.hidden = true;
+    form.reset(); form.hidden = false; err.hidden = true; $('wait').hidden = true; send.disabled = false;
+    document.querySelectorAll('#dlg .mail-alt').forEach((a) => { a.href = `mailto:jimi@treegens.org?subject=${encodeURIComponent('GROWalition: ' + way.label)}`; });
     $('done').hidden = true; $('pledge').hidden = true;
     dlg.showModal();
   };
@@ -872,41 +900,48 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!form.reportValidity()) return;
-    const d = Object.fromEntries(new FormData(form));
-    const name = d.name.trim(), org = (d.org || '').trim();
+    const raw = Object.fromEntries(new FormData(form));
+    const d = {name: raw.name.trim(), email: raw.email.trim(), phone: raw.phone.trim(), org: (raw.org || '').trim()};
+    const w = way, token = current = ++seq;
     err.hidden = true; send.disabled = true; send.textContent = 'Sending…';
+    const slow = setTimeout(() => { if (current === token) $('wait').hidden = false; }, 4000);
+    let ok = true;
+    pending++;
     try {
-      if (!d.website) {  // honeypot: bots fill it, people never see it
-        const req = fetch(ENDPOINT, {
-          method: 'POST', keepalive: true,
+      if (!raw.website) {  // honeypot: bots fill it, people never see it
+        // The relay has taken 75 to 80 s to answer. Nothing says "sent" until it does;
+        // after 150 s with no answer we say we could not confirm it (keepalive lets it finish).
+        const ctl = new AbortController(), cap = setTimeout(() => ctl.abort(), 150000);
+        const res = await fetch(ENDPOINT, {
+          method: 'POST', keepalive: true, signal: ctl.signal,
           headers: {'Content-Type': 'application/json', Accept: 'application/json'},
           body: JSON.stringify({
-            _subject: `GROWalition sign-up: ${way.label} (${org ? org + ', ' : ''}${name})`, _template: 'table',
-            role: way.label, organisation: org, name, email: d.email.trim(), phone: d.phone.trim(), page: location.href,
+            _subject: `GROWalition sign-up: ${w.label} (${d.org ? d.org + ', ' : ''}${d.name})`, _template: 'table',
+            role: w.label, organisation: d.org, name: d.name, email: d.email, phone: d.phone, page: location.href,
           }),
-        }).then(async (res) => {
-          const j = await res.json().catch(() => ({}));
-          if (!res.ok || String(j.success) !== 'true') throw new Error(j.message || res.status);
-        });
-        // ponytail: FormSubmit can take a minute to answer. Fast failures still show the
-        // error; after 8 s we trust the in-flight request (keepalive finishes it if the tab closes).
-        await Promise.race([req, new Promise((ok) => setTimeout(ok, 8000))]);
-        req.catch(() => {});
+        }).finally(() => clearTimeout(cap));
+        const j = await res.json().catch(() => ({}));
+        if (!res.ok || String(j.success) !== 'true') throw new Error(j.message || res.status);
       }
-      showDone(name);
     } catch {
-      const body = encodeURIComponent(`${way.label}\nOrganisation: ${org}\nName: ${name}\nEmail: ${d.email}\nPhone: ${d.phone}`);
-      err.innerHTML = `That didn't go through. Please email <a href="mailto:jimi@treegens.org?subject=${encodeURIComponent('GROWalition: ' + way.label)}&body=${body}">jimi@treegens.org</a> or WhatsApp <a href="https://wa.me/254748020142">+254 748 020 142</a> and we'll add you.`;
+      ok = false;
+    }
+    pending--; clearTimeout(slow);
+    if (dlg.open && current === token) {  // the same form is still on screen
+      $('wait').hidden = true; send.disabled = false; send.textContent = w.cta;
+      if (ok) return showDone(d.name);
+      err.innerHTML = `We could not confirm that this was sent. To be sure, <a href="${mailto(w, d)}">email it to jimi@treegens.org</a> or WhatsApp <a href="https://wa.me/254748020142">+254 748 020 142</a> and we'll add you.`;
       err.hidden = false;
-    } finally {
-      send.disabled = false; send.textContent = way.cta;
+    } else {
+      toast(ok ? `Sent. Thank you for your sign-up: ${esc(w.label)}.`
+               : `We could not confirm that your sign-up (${esc(w.label)}) was sent. To be sure, <a href="${mailto(w, d)}">email it to jimi@treegens.org</a>.`, ok);
     }
   });
 
   function showDone(name) {
     form.hidden = true; $('done').hidden = false;
-    $('dlg-title').textContent = 'See you on Earth Day.';
-    $('dlg-intro').textContent = "We've added you to the GROWalition. You'll hear from us soon with everything you need.";
+    $('dlg-title').textContent = way.doneTitle || 'See you on Earth Day.';
+    $('dlg-intro').textContent = way.doneIntro || "We've added you to the GROWalition. You'll hear from us soon with everything you need.";
     if (!way.pledge) {
       $('done-p').textContent = "Forward this page to one person who'd want to be part of it. That's how a billion happens.";
       return;
