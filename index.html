@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-ZV1hZRO7cpQV2kg4Ahe0C7p7JNT73Od6YwJIuufyQsc='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://api.web3forms.com https://formsubmit.co data:; form-action 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-FEoQ/PqdjEiV5z9l1r6lUNQrwsttJcaAHRwpnI1q5+A='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://api.web3forms.com https://formsubmit.co data:; form-action 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>1B Tree GROWalition: Plant a billion trees on Earth Day, 22 April 2027</title>
 <meta name="description" content="Twelve nations pledged at COP31 to plant more than one billion trees in 24 hours on Earth Day, 22 April 2027. Kenya is leading the way. Take action.">
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="1B Tree GROWalition">
 <meta property="og:title" content="1B Tree GROWalition: Plant a billion trees on Earth Day, 22 April 2027">
 <meta property="og:description" content="Twelve nations pledged at COP31 to plant more than one billion trees in 24 hours on Earth Day, 22 April 2027. Kenya is leading the way. Take action.">
-<meta property="og:image" content="https://growalition.org/assets/og.jpg?v=13">
+<meta property="og:image" content="https://growalition.org/assets/og.jpg?v=14">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="Plant 1 billion trees in a single day: Earth Day, 22 April 2027, 12 nations. Planters holding seedlings in Ethiopia.">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="1B Tree GROWalition: Plant a billion trees on Earth Day, 22 April 2027">
 <meta name="twitter:description" content="Twelve nations pledged at COP31 to plant more than one billion trees in 24 hours on Earth Day, 22 April 2027. Kenya is leading the way. Take action.">
-<meta name="twitter:image" content="https://growalition.org/assets/og.jpg?v=13">
+<meta name="twitter:image" content="https://growalition.org/assets/og.jpg?v=14">
 <meta name="twitter:image:alt" content="Plant 1 billion trees in a single day: Earth Day, 22 April 2027, 12 nations. Planters holding seedlings in Ethiopia.">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fraunces-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fraunces-italic-latin.woff2" crossorigin>
@@ -319,6 +319,10 @@ h1 .w>span{display:inline-block;animation:rise 1.2s var(--ease) both}
 .about a,.sources a{color:var(--primary);text-underline-offset:3px}
 .sources{margin-top:3.5rem;border-top:1px solid var(--border);padding-top:1.5rem}
 .sources summary{cursor:pointer;font-weight:600}
+.privacy{margin-top:2rem;border-top:1px solid var(--border);padding-top:1.5rem}
+.privacy-status{margin-top:.4rem;font-size:.85rem;font-style:italic;color:var(--muted)}
+.privacy ul{margin:1rem 0 0;padding-left:1.1rem;display:grid;gap:.5rem;font-size:.875rem;line-height:1.6;color:var(--muted)}
+.privacy a{color:var(--primary);text-underline-offset:3px}
 .sources ul{margin:1rem 0 0;padding-left:1.1rem;display:grid;gap:.5rem;font-size:.875rem;line-height:1.6;color:var(--muted)}
 footer{background:var(--night);color:var(--on-dark);overflow:hidden}
 .foot{display:grid;gap:2.5rem;padding-top:5rem;padding-bottom:4rem}
@@ -694,6 +698,17 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
         <li><a href="https://www.boell.de/en/cop-climate-change-conference" target="_blank" rel="noopener">COP31: UN Climate Change Conference in Antalya, Turkey</a>, Heinrich Böll Stiftung</li>
       </ul>
     </details>
+    <div class="privacy" id="privacy">
+      <h3 class="label">Privacy note</h3>
+      <p class="privacy-status">A plain summary, awaiting review. It is not formal legal terms.</p>
+      <ul>
+        <li>What the forms collect: your name and email; your organisation on the community, government and sponsor forms; a phone or WhatsApp number if you add one; and the address of this page.</li>
+        <li>Who receives it: the GROWalition team, by email to jimi@treegens.org. The page sends it through <span class="relay-full">FormSubmit (formsubmit.co), a form-to-email service</span>.</li>
+        <li>What it is used for: to contact you about the GROWalition and Earth Day 2027, as the form you used describes.</li>
+        <li>To have your details removed, email <a href="mailto:jimi@treegens.org?subject=Please%20remove%20my%20details">jimi@treegens.org</a>.</li>
+        <li>This site sets no cookies and loads no analytics or advertising scripts. Share and download links open other sites only when you choose them.</li>
+      </ul>
+    </div>
   </div>
 </section>
 </main>
@@ -749,7 +764,7 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
     <p class="wait" id="wait" role="status" aria-live="polite"></p>
     <button class="btn btn-hero" type="submit" id="send"></button>
     <p class="fine" id="pace"></p>
-    <p class="fine">We'll only contact you about the GROWalition. Unsubscribe anytime. Prefer email? Write to <a class="mail-alt" href="mailto:jimi@treegens.org">jimi@treegens.org</a>.</p>
+    <p class="fine">Sent by email to the GROWalition team at jimi@treegens.org through <span class="relay-name">the FormSubmit service</span>, and used only to contact you about the GROWalition. To have your details removed, <a href="mailto:jimi@treegens.org?subject=Please%20remove%20my%20details">email us</a>. <a href="#privacy" data-close>Privacy note</a>.</p>
   </form>
   <div class="done" id="done" hidden>
     <div class="tick"><svg><use href="#i-check"/></svg></div>
@@ -811,6 +826,11 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
   const $ = (id) => document.getElementById(id);
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   $('yr').textContent = new Date().getFullYear();
+  // The privacy wording names whichever relay this build actually uses.
+  if (WEB3FORMS_KEY) {
+    document.querySelectorAll('.relay-name').forEach((el) => { el.textContent = 'the Web3Forms service (FormSubmit as a backup)'; });
+    document.querySelectorAll('.relay-full').forEach((el) => { el.textContent = 'Web3Forms (web3forms.com), with FormSubmit (formsubmit.co) as a backup; both are form-to-email services'; });
+  }
   if (Date.now() > Date.parse('2026-11-20T16:00:00Z')) $('presser').remove();  // after the COP31 press conference
 
   // countdown
