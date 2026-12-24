@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-XyRYInER/V4HDPKbyWQfuEN/DPdLIaqYmskbkvTdm2o='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://api.web3forms.com https://formsubmit.co data:; form-action 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-gWsMMMy/O9jBLw9fT+UcfRHjbmEDkQZm0d8oQ2107YY='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://api.web3forms.com https://formsubmit.co data:; form-action 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>1B Tree GROWalition: Plant a billion trees on Earth Day 2027</title>
 <meta name="description" content="Twelve nations pledged at COP31 to plant more than one billion trees in 24 hours on Earth Day, 22 April 2027. Kenya is leading the way. Take action.">
@@ -217,6 +217,10 @@ h1 .w>span{display:inline-block;animation:rise 1.2s var(--ease) both}
 .lb-dl{margin-top:.5rem;text-align:center}
 .lb-dl a{color:var(--accent);font-weight:600;text-underline-offset:3px}
 
+/* iOS 15.0 to 15.3 has no <dialog>. Line 1 is what every newer browser already does; the script adds the two classes only where <dialog> is missing. */
+dialog:not([open]){display:none}
+.no-dialog{position:fixed;inset:0;z-index:50;height:fit-content;margin:auto;outline:0}
+.shade{position:fixed;inset:0;z-index:50;background:hsl(150 60% 3% / .9)}
 /* lightbox */
 #lb{width:min(92vw,72rem);max-width:none;max-height:92vh;padding:0;border:0;background:transparent;overflow:visible}
 #lb::backdrop{background:hsl(150 60% 3% / .9);backdrop-filter:blur(6px)}
@@ -919,6 +923,19 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
   }), {rootMargin: '600px 0px'});
   document.querySelectorAll('img[data-src]').forEach((img) => near.observe(img));
   frame();
+
+  // iPhones on iOS 15.0 to 15.3 have no <dialog>: give the two boxes the few parts of it this page uses.
+  if (!$('dlg').showModal) [$('lb'), $('dlg')].forEach((box) => {
+    const shade = document.createElement('div'); let opener;
+    shade.className = 'shade'; shade.hidden = true; box.before(shade);
+    box.className = 'no-dialog'; box.tabIndex = -1; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+    const set = (on) => { box.open = on; box.toggleAttribute('open', on); shade.hidden = !on; };
+    // Safari does not focus a tapped button, so remember what was tapped and go back to it.
+    box.showModal = () => { const t = window.event.target.closest('[data-way], .ph'); opener = t.querySelector('button') || t; set(true); box.scrollTop = 0; box.focus(); };
+    box.close = () => { set(false); opener.focus({preventScroll: true}); };
+    shade.addEventListener('click', box.close);
+    box.addEventListener('keydown', (e) => { if (e.key === 'Escape') box.close(); });
+  });
 
   // photo viewer
   const shots = [...document.querySelectorAll('.ph')].sort((a, b) => a.dataset.i - b.dataset.i);
