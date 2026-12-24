@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="1B Tree GROWalition">
 <meta property="og:title" content="1B Tree GROWalition: Plant a billion trees on Earth Day 2027">
 <meta property="og:description" content="Twelve nations pledged at COP31 to plant more than one billion trees in 24 hours on Earth Day, 22 April 2027. Kenya is leading the way. Take action.">
-<meta property="og:image" content="https://growalition.org/assets/og.jpg?v=14">
+<meta property="og:image" content="https://growalition.org/assets/og.jpg?v=15">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="Plant 1 billion trees in a single day: Earth Day, 22 April 2027, 12 nations. Planters holding seedlings in Ethiopia.">
 <meta property="og:image:width" content="1200">
@@ -25,7 +25,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="1B Tree GROWalition: Plant a billion trees on Earth Day 2027">
 <meta name="twitter:description" content="Twelve nations pledged at COP31 to plant more than one billion trees in 24 hours on Earth Day, 22 April 2027. Kenya is leading the way. Take action.">
-<meta name="twitter:image" content="https://growalition.org/assets/og.jpg?v=14">
+<meta name="twitter:image" content="https://growalition.org/assets/og.jpg?v=15">
 <meta name="twitter:image:alt" content="Plant 1 billion trees in a single day: Earth Day, 22 April 2027, 12 nations. Planters holding seedlings in Ethiopia.">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fraunces-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fraunces-italic-latin.woff2" crossorigin>
@@ -100,7 +100,7 @@ h2 em,h3 em{font-style:italic;color:var(--glow)}
 .top{position:fixed;inset:0 0 auto;z-index:40;transition:background .4s,backdrop-filter .4s,box-shadow .4s}
 .top.solid{background:hsl(150 60% 5% / .82);backdrop-filter:blur(14px);box-shadow:0 1px 0 hsl(110 50% 96% / .08)}
 .top-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:4.5rem}
-.top img{height:3rem;width:auto}
+.top img{height:calc(3rem + 4px);width:auto;background:#fff;padding:2px 7px;border-radius:9px}  /* the logo is made for light backgrounds */
 .top nav{display:none;gap:2rem;font-size:.78rem;font-weight:500;text-transform:uppercase;letter-spacing:.18em;color:hsl(110 50% 96% / .75)}
 .top nav a{text-decoration:none;transition:color .2s}
 .top nav a:hover{color:var(--accent)}
@@ -110,8 +110,8 @@ h2 em,h3 em{font-style:italic;color:var(--glow)}
 .top-press{font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.18em;color:hsl(110 50% 96% / .85);text-decoration:none}
 @media(min-width:900px){.top-press{display:none}}
 
-/* hero */
-.hero{position:relative;height:100vh;height:100svh;min-height:40rem;overflow:hidden;background:var(--night);color:var(--on-dark)}
+/* hero: it grows on short screens, so the words never slide under the fixed header */
+.hero{position:relative;min-height:max(100vh,40rem);min-height:max(100svh,40rem);overflow:hidden;background:var(--night);color:var(--on-dark)}
 .hero-bg{position:absolute;inset:-12% 0 -12%;}
 .hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.5;transform:scale(1.08)}
 .hero-bg picture{display:block;width:100%;height:100%}
@@ -119,7 +119,7 @@ h2 em,h3 em{font-style:italic;color:var(--glow)}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,hsl(192 75% 6% / .7) 0%,hsl(190 70% 10% / .35) 45%,hsl(150 60% 5% / 1) 100%)}
 .hero::after{content:"";position:absolute;inset:0;z-index:1;opacity:.5;background-image:radial-gradient(circle at 1px 1px,hsl(0 0% 100% / .07) 1px,transparent 0);background-size:38px 38px}
 .glow{position:absolute;z-index:1;width:60vw;height:60vw;max-width:46rem;max-height:46rem;right:-12vw;top:8vh;border-radius:50%;background:radial-gradient(circle,hsl(130 55% 55% / .22),transparent 65%);filter:blur(10px)}
-.hero-in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;padding-top:5rem;padding-bottom:6rem}
+.hero-in{position:relative;z-index:2;min-height:inherit;display:flex;flex-direction:column;justify-content:center;padding-top:5rem;padding-bottom:6rem}
 .hero .kicker{color:var(--accent);margin-bottom:1.75rem}
 h1{font-size:clamp(3rem,11.5vw,8.6rem);line-height:.9;letter-spacing:-.04em;font-weight:500}
 h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.06em}
@@ -141,6 +141,8 @@ h1 .w>span{display:inline-block;animation:rise 1.2s var(--ease) both}
 .cue{position:absolute;z-index:2;left:50%;bottom:1.75rem;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:hsl(110 50% 96% / .55);text-decoration:none}
 .cue i{width:1px;height:2.75rem;background:linear-gradient(var(--accent),transparent);animation:cue 2.2s ease-in-out infinite;transform-origin:top}
 @media(max-width:640px),(max-height:700px){.cue{display:none}}
+@media(max-height:700px){.hero-in{padding-bottom:2.5rem}.hero .kicker{margin-bottom:1rem}.hero-p{margin-top:1.25rem}.hero-row{margin-top:1.75rem;gap:1rem 2.5rem}}  /* short screens: both buttons on the first screen */
+@media(max-height:700px) and (max-width:640px){.hero .ctas .btn{padding-inline:1.15rem}}
 @keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 
 /* nation ticker */
@@ -327,7 +329,7 @@ h1 .w>span{display:inline-block;animation:rise 1.2s var(--ease) both}
 footer{background:var(--night);color:var(--on-dark);overflow:hidden}
 .foot{display:grid;gap:2.5rem;padding-top:5rem;padding-bottom:4rem}
 @media(min-width:900px){.foot{grid-template-columns:2fr 1fr 1fr}}
-.foot img{height:5rem;width:auto;margin-bottom:1.5rem}
+.foot img{height:calc(5rem + 8px);width:auto;margin-bottom:1.5rem;background:#fff;padding:4px 12px;border-radius:14px}
 .fq{font:500 clamp(1.5rem,2.6vw,2rem)/1.2 var(--serif)}
 .fq em{color:var(--accent)}
 .dim{margin-top:1rem;font-size:.875rem;color:hsl(110 50% 96% / .55)}
