@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//1B Tree GROWalition//Earth Day 2027//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:earth-day-2027@growalition.org
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270422
+DTEND;VALUE=DATE:20270423
+SUMMARY:Earth Day: plant a tree with the 1B Tree GROWalition
+DESCRIPTION:Twelve nations aim to plant more than one billion trees in 24 h
+ ours on Earth Day\, 22 April 2027. News and the four ways to take part: ht
+ tps://growalition.org/
+URL:https://growalition.org/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Earth Day tree planting is one week away: https://growalition.o
+ rg/
+TRIGGER:-P6DT15H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Earth Day tree planting is tomorrow: https://growalition.org/
+TRIGGER:-PT15H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

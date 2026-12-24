@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-toAwuaqmYNiG71OHRUgdvGlzuLCp8futVj7pc4DKW9I='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://api.web3forms.com https://formsubmit.co data:; form-action 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-PkxHwVvKCqass4DpCSrx/ERWbUo3rrO9VUOo/SBshlM='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://api.web3forms.com https://formsubmit.co data:; form-action 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>1B Tree GROWalition: Plant a billion trees on Earth Day, 22 April 2027</title>
 <meta name="description" content="Twelve nations pledged at COP31 to plant more than one billion trees in 24 hours on Earth Day, 22 April 2027. Kenya is leading the way. Take action.">
@@ -371,6 +371,8 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
 .pledge img{width:100%;aspect-ratio:1;border:1px solid var(--border);border-radius:1rem;box-shadow:var(--shadow-soft);background:var(--secondary)}
 .pledge-btns{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
 .pledge-btns .btn{padding:.8rem 1rem;font-size:.9rem}
+#done-to{overflow-wrap:anywhere}
+.cal{width:100%;display:grid;gap:.75rem;justify-items:center;padding-top:1.25rem;border-top:1px solid var(--border)}.cal .pledge-btns{width:100%}.cal .pledge-btns .btn{padding:.75rem .5rem;font-size:.85rem}
 .social{display:flex;align-items:center;justify-content:center;gap:.5rem;font-size:.75rem;color:var(--muted)}
 .social a{display:flex;width:2.25rem;height:2.25rem;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:999px;color:var(--muted);text-decoration:none;font-weight:600}
 .social a:hover{border-color:var(--accent);color:var(--primary)}
@@ -774,6 +776,7 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
   <div class="done" id="done" hidden>
     <div class="tick"><svg><use href="#i-check"/></svg></div>
     <p id="done-p" role="status"></p>
+    <p class="fine" id="done-to"></p>
     <div class="pledge" id="pledge" hidden>
       <img id="pledge-img" alt="Your pledge graphic">
       <div class="pledge-btns">
@@ -781,6 +784,11 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
         <button class="btn btn-outline" type="button" id="pledge-share">Share</button>
       </div>
       <div class="social" id="social">or post to</div>
+    </div>
+    <div class="cal">
+      <p>Put 22 April 2027 in your calendar.</p>
+      <div class="pledge-btns"><a class="btn btn-outline" href="/earth-day-2027.ics">Add to calendar</a><a class="btn btn-outline" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Earth%20Day%3A%20plant%20a%20tree%20with%20the%201B%20Tree%20GROWalition&amp;dates=20270422%2F20270423&amp;details=Twelve%20nations%20aim%20to%20plant%20more%20than%20one%20billion%20trees%20in%2024%20hours.%20News%20and%20the%20four%20ways%20to%20take%20part%3A%20https%3A//growalition.org/" target="_blank" rel="noopener">Google Calendar</a></div>
+      <p class="fine">The file includes reminders a week before and the day before, if your calendar keeps them.</p>
     </div>
     <p class="fine">Questions, or no reply yet? Write to <a class="mail-alt" href="mailto:jimi@treegens.org">jimi@treegens.org</a>.</p>
     <button class="link" type="button" data-close>Close</button>
@@ -805,7 +813,7 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
     {key: 'planter', icon: 'sprout', label: 'I want to plant', headline: 'Plant a tree on Earth Day.',
      description: "Join millions of people putting a tree in the ground on the same day. We'll send you a planting site near you, what to bring, and your local time slot.",
      cta: 'Count me in to plant', formTitle: "You're in. Let's plant.",
-     formIntro: "We'll send you the nearest planting site, your time slot, and a reminder before April 22nd.", pledge: 'plant'},
+     formIntro: "We'll send you the nearest planting site, your time slot, and a reminder before April 22nd.", pledge: 'plant', org: 'Town or city, and country', orgKey: 'location'},
     {key: 'mobilizer', icon: 'users', label: 'I lead a community', headline: 'Mobilise your community.',
      description: 'Schools, faith groups, sports clubs, scout troops, neighbourhood circles. Get the toolkit to bring 50, 500 or 5,000 of your people to plant together.',
      cta: 'Get the mobiliser toolkit', formTitle: "Let's mobilise your community.",
@@ -937,7 +945,7 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
   // sign-up dialog
   const dlg = $('dlg'), form = $('form'), err = $('err'), send = $('send');
   let way = null, current = 0, seq = 0;
-  const mailto = (w, d) => `mailto:jimi@treegens.org?subject=${encodeURIComponent('GROWalition: ' + w.label)}&body=${encodeURIComponent(`${w.label}\nOrganisation: ${d.org || ''}\nName: ${d.name}\nEmail: ${d.email}\nPhone: ${d.phone}`)}`;
+  const mailto = (w, d) => `mailto:jimi@treegens.org?subject=${encodeURIComponent('GROWalition: ' + w.label)}&body=${encodeURIComponent(`${w.label}\n${w.org || 'Organisation'}: ${d.org || ''}\nName: ${d.name}\nEmail: ${d.email}\nPhone: ${d.phone}`)}`;
   const toast = (html, ok) => {
     $('toast-msg').innerHTML = html; $('toast').hidden = false; $('live').textContent = $('toast-msg').textContent;
     clearTimeout(toast.t); if (ok) toast.t = setTimeout(() => { $('toast').hidden = true; }, 9000);
@@ -950,6 +958,7 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
     $('dlg-intro').textContent = way.formIntro;
     send.textContent = way.cta;
     $('org-wrap').hidden = !way.org; form.org.required = !!way.org; $('org-label').textContent = way.org || '';
+    form.org.autocomplete = way.orgKey === 'location' ? 'off' : 'organization'; form.org.placeholder = way.orgKey === 'location' ? 'Nairobi, Kenya' : '';
     form.reset(); form.hidden = false; err.hidden = true; $('wait').textContent = ''; send.disabled = false; form.removeAttribute('aria-busy');
     $('pace').textContent = WEB3FORMS_KEY ? '' : 'Confirmation can take two minutes or more. You can leave once this box says your message is on its way.';
     document.querySelectorAll('#dlg .mail-alt').forEach((a) => { a.href = `mailto:jimi@treegens.org?subject=${encodeURIComponent('GROWalition: ' + way.label)}`; });
@@ -967,7 +976,7 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
     // Short, bracket-free subject (organisation and name are in the body), plain sender label:
     // a domain as display name on mail from web3forms.com reads as spoofing to spam filters.
     const subject = `GROWalition sign-up: ${w.label}`;
-    const fields = {role: w.label, organisation: d.org, name: d.name, email: d.email, phone: d.phone, page: location.origin + location.pathname};
+    const fields = {role: w.label, [w.orgKey || 'organisation']: d.org, name: d.name, email: d.email, phone: d.phone, page: location.origin + location.pathname};
     if (WEB3FORMS_KEY) {
       try {
         const r = await post('https://api.web3forms.com/submit', {access_key: WEB3FORMS_KEY, subject, from_name: 'GROWalition sign-ups', replyto: d.email, ...fields}, AbortSignal.timeout(20000));
@@ -979,8 +988,13 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
     if (!r.ok || String(r.j.success) !== 'true') throw new Error(r.j.message || 'relay');
   }
 
+  form.addEventListener('input', (e) => { if (e.target.setCustomValidity) e.target.setCustomValidity(''); });
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const el = (n) => form.elements.namedItem(n), blank = (i) => i.value !== '' && !i.value.trim();
+    el('name').setCustomValidity(blank(el('name')) ? 'Please enter your name.' : '');
+    el('email').setCustomValidity(el('email').value && !/^[^@\s]+@[^@\s.]+(\.[^@\s.]+)+$/.test(el('email').value.trim()) ? 'Please check your email address, for example name@gmail.com.' : '');
+    el('org').setCustomValidity(el('org').required && blank(el('org')) ? `Please fill in: ${way.org}.` : '');
     if (!form.reportValidity()) return;
     const raw = Object.fromEntries(new FormData(form));
     const d = {name: raw.name.trim(), email: raw.email.trim(), phone: raw.phone.trim(), org: (raw.org || '').trim()};
@@ -994,17 +1008,19 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
     clearTimeout(slow);
     if (dlg.open && current === token) {  // the same form is still on screen
       $('wait').textContent = ''; send.disabled = false; send.textContent = w.cta; form.removeAttribute('aria-busy');
-      if (ok) return showDone(d.name);
+      if (ok) return showDone(d);
       err.hidden = false;  // shown first, then filled, so screen readers announce it
       err.innerHTML = `We could not confirm that this was sent. To be sure, <a href="${mailto(w, d)}">email it to jimi@treegens.org</a> or WhatsApp <a href="https://wa.me/254748020142">+254 748 020 142</a> and we'll add you.`;
     } else {
-      toast(ok ? `Sent. Thank you for your sign-up: ${esc(w.label)}.`
-               : `We could not confirm that your sign-up (${esc(w.label)}) was sent. To be sure, <a href="${mailto(w, d)}">email it to jimi@treegens.org</a>.`, ok);
+      toast(ok ? `Sent. Thank you for your sign-up: ${esc(w.label)}. <a href="/earth-day-2027.ics">Add 22 April 2027 to your calendar</a>.`
+               : `We could not confirm that your sign-up (${esc(w.label)}) was sent. To be sure, <a href="${mailto(w, d)}">email it to jimi@treegens.org</a> or WhatsApp <a href="https://wa.me/254748020142">+254 748 020 142</a>.`, false);  // stays until closed: it carries links
     }
   });
 
-  function showDone(name) {
+  function showDone(d) {
+    const name = d.name;
     form.hidden = true; $('done').hidden = false;
+    $('done-to').textContent = `We'll write to ${d.email}. If that address is wrong, close this box and sign up again.`;
     $('dlg-title').textContent = way.doneTitle || 'See you on Earth Day.';
     $('dlg-title').tabIndex = -1; $('dlg-title').focus();  // the button that had focus is gone; read the outcome next
     $('dlg-intro').textContent = way.doneIntro || "We've added you to the GROWalition. You'll hear from us soon with everything you need.";
