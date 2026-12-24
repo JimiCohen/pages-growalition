@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-PkxHwVvKCqass4DpCSrx/ERWbUo3rrO9VUOo/SBshlM='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://api.web3forms.com https://formsubmit.co data:; form-action 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-ZXt5uI2TndKsPFh6ssmBAW1zkjXHQpIqzvbS6seaxAs='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://api.web3forms.com https://formsubmit.co data:; form-action 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>1B Tree GROWalition: Plant a billion trees on Earth Day, 22 April 2027</title>
+<title>1B Tree GROWalition: Plant a billion trees on Earth Day 2027</title>
 <meta name="description" content="Twelve nations pledged at COP31 to plant more than one billion trees in 24 hours on Earth Day, 22 April 2027. Kenya is leading the way. Take action.">
 <meta name="author" content="1B Tree GROWalition">
 <link rel="canonical" href="https://growalition.org/">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://growalition.org/">
 <meta property="og:site_name" content="1B Tree GROWalition">
-<meta property="og:title" content="1B Tree GROWalition: Plant a billion trees on Earth Day, 22 April 2027">
+<meta property="og:title" content="1B Tree GROWalition: Plant a billion trees on Earth Day 2027">
 <meta property="og:description" content="Twelve nations pledged at COP31 to plant more than one billion trees in 24 hours on Earth Day, 22 April 2027. Kenya is leading the way. Take action.">
 <meta property="og:image" content="https://growalition.org/assets/og.jpg?v=14">
 <meta property="og:image:type" content="image/jpeg">
@@ -23,7 +23,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="1B Tree GROWalition: Plant a billion trees on Earth Day, 22 April 2027">
+<meta name="twitter:title" content="1B Tree GROWalition: Plant a billion trees on Earth Day 2027">
 <meta name="twitter:description" content="Twelve nations pledged at COP31 to plant more than one billion trees in 24 hours on Earth Day, 22 April 2027. Kenya is leading the way. Take action.">
 <meta name="twitter:image" content="https://growalition.org/assets/og.jpg?v=14">
 <meta name="twitter:image:alt" content="Plant 1 billion trees in a single day: Earth Day, 22 April 2027, 12 nations. Planters holding seedlings in Ethiopia.">
@@ -1076,7 +1076,9 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
       line += word + ' ';
     }
     g.fillText(line.trim(), 80, y);
-    g.fillStyle = '#9be36e'; g.font = 'italic 500 72px Fraunces, Georgia, serif';
+    g.fillStyle = '#9be36e';
+    let size = 72;  // the longer community line shrinks to fit, so the date is never cut off
+    do { g.font = `italic 500 ${size}px Fraunces, Georgia, serif`; } while (g.measureText(p.sub).width > W - 160 && (size -= 2) > 40);
     g.fillText(p.sub, 80, y + 120);
     const k = H - 230;
     g.fillStyle = 'rgba(126,217,87,0.18)'; g.fillRect(80, k - 50, 4, 70);
@@ -1086,7 +1088,12 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
     g.fillStyle = '#7ed957'; g.font = '600 24px Inter, sans-serif'; g.fillText('#1BTreeGROWalition  #EarthDay2027', 80, H - 60);
     await new Promise((ok) => {
       const logo = new Image();
-      logo.onload = () => { const w = 110 * logo.width / logo.height; g.drawImage(logo, W - w - 70, 60, w, 110); ok(); };
+      logo.onload = () => {  // the mark is made for light backgrounds, so it sits on a white plate
+        const w = 110 * logo.width / logo.height, x = W - 80 - 22 - w;
+        g.fillStyle = '#fff'; g.beginPath();
+        if (g.roundRect) g.roundRect(x - 22, 44, w + 44, 146, 24); else g.rect(x - 22, 44, w + 44, 146);
+        g.fill(); g.drawImage(logo, x, 62, w, 110); ok();
+      };
       logo.onerror = ok;
       logo.src = '/assets/logo.png';
     });
