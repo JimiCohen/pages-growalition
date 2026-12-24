@@ -377,6 +377,7 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
 .link{background:none;border:0;font:500 .875rem var(--sans);color:var(--muted);cursor:pointer;padding:.5rem}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+@media(max-width:639px){.wall{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:1rem;align-items:center;padding:.7rem .7rem 1rem;margin-inline:-.7rem}.wall>div{display:contents}.js .wall .rv{opacity:1;transform:none;transition:none}.wall:has(:focus-visible){scroll-padding-inline:4.5rem}.wall figure{flex:0 0 82%;margin:0;scroll-snap-align:center}}
 </style>
 </head>
 <body>
@@ -396,7 +397,7 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
     <nav aria-label="Sections">
       <a href="#nations">Nations</a><a href="#cop31">COP31</a><a href="#story">Story</a><a href="#join">For governments</a><a href="#press">Press</a>
     </nav>
-    <div class="top-r"><a class="top-press" href="#press">Press</a><a class="btn btn-hero" href="#act">Join the day</a></div>
+    <div class="top-r"><a class="top-press" href="#press">Press</a><a class="btn btn-hero" href="#ways">Join the day</a></div>
   </div>
 </header>
 
@@ -419,7 +420,7 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
         <div><b data-u="s">--</b><span>Seconds</span></div>
       </div>
       <div class="ctas">
-        <a class="btn btn-hero" href="#act">Take action <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-hero" href="#ways">Take action <svg><use href="#i-arrow"/></svg></a>
         <a class="btn btn-ghost" href="#join">For governments</a>
       </div>
     </div>
