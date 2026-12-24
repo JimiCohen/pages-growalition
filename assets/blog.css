@@ -81,3 +81,6 @@ footer{background:var(--night);color:var(--on-dark);overflow:hidden}
 .fq em{color:var(--accent)}
 .copy{border-top:1px solid hsl(110 50% 96% / .1);padding-top:1.5rem;padding-bottom:2.5rem;font-size:.75rem;color:hsl(110 50% 96% / .62)}
 @media(prefers-reduced-motion:reduce){.btn:hover{transform:none}}
+.post p.next{margin:2.5rem 0 0;padding:1.4rem 1.5rem;background:var(--secondary);border-radius:18px}
+.post p.next a{display:table;margin-top:1rem;padding:.85rem 1.5rem;border-radius:999px;background:var(--mint);color:var(--on-mint);font-weight:600;text-decoration:none}
+.post p.next a:hover{color:var(--on-mint);box-shadow:var(--shadow-glow)}
