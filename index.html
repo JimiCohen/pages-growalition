@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-ZXt5uI2TndKsPFh6ssmBAW1zkjXHQpIqzvbS6seaxAs='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://api.web3forms.com https://formsubmit.co data:; form-action 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-XyRYInER/V4HDPKbyWQfuEN/DPdLIaqYmskbkvTdm2o='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://api.web3forms.com https://formsubmit.co data:; form-action 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>1B Tree GROWalition: Plant a billion trees on Earth Day 2027</title>
 <meta name="description" content="Twelve nations pledged at COP31 to plant more than one billion trees in 24 hours on Earth Day, 22 April 2027. Kenya is leading the way. Take action.">
@@ -981,12 +981,13 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
     const fields = {role: w.label, [w.orgKey || 'organisation']: d.org, name: d.name, email: d.email, phone: d.phone, page: location.origin + location.pathname};
     if (WEB3FORMS_KEY) {
       try {
-        const r = await post('https://api.web3forms.com/submit', {access_key: WEB3FORMS_KEY, subject, from_name: 'GROWalition sign-ups', replyto: d.email, ...fields}, AbortSignal.timeout(20000));
+        const r = await post('https://api.web3forms.com/submit', {access_key: WEB3FORMS_KEY, subject, from_name: 'GROWalition sign-ups', replyto: d.email, ...fields}, AbortSignal.timeout?.(20000));
         if (r.ok && r.j.success === true) return;
       } catch {}
     }
     // FormSubmit: slow (75 to 115 s) but proven to deliver; after 240 s we stop claiming anything.
-    const r = await post(ENDPOINT, {_subject: subject, _template: 'table', ...fields}, AbortSignal.timeout(240000));
+    // ?. because iPhones that stop at iOS 15 have no AbortSignal.timeout; they still send, just without a time limit.
+    const r = await post(ENDPOINT, {_subject: subject, _template: 'table', ...fields}, AbortSignal.timeout?.(240000));
     if (!r.ok || String(r.j.success) !== 'true') throw new Error(r.j.message || 'relay');
   }
 
@@ -1004,7 +1005,7 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
     err.hidden = true; send.disabled = true; send.textContent = 'Sending…'; form.setAttribute('aria-busy', 'true');
     const sending = raw.website ? Promise.resolve() : relay(w, d);  // honeypot: bots fill it, people never see it
     // Said only once the request is out: the browser now keeps sending it even if the page closes.
-    const slow = setTimeout(() => { if (current === token) $('wait').textContent = 'On its way. Your browser keeps sending this even if you close the page. Confirmation can take two minutes or more and will show here.'; }, 2500);
+    const slow = setTimeout(() => { if (current !== token) return; $('wait').textContent = 'On its way. Your browser keeps sending this even if you close the page. Confirmation can take two minutes or more and will show here.'; $('wait').scrollIntoView({block: 'nearest'}); }, 2500);
     let ok = true;
     try { await sending; } catch { ok = false; }
     clearTimeout(slow);
@@ -1013,6 +1014,7 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
       if (ok) return showDone(d);
       err.hidden = false;  // shown first, then filled, so screen readers announce it
       err.innerHTML = `We could not confirm that this was sent. To be sure, <a href="${mailto(w, d)}">email it to jimi@treegens.org</a> or WhatsApp <a href="https://wa.me/254748020142">+254 748 020 142</a> and we'll add you.`;
+      err.scrollIntoView({block: 'nearest'});  // on a phone the box is taller than the screen
     } else {
       toast(ok ? `Sent. Thank you for your sign-up: ${esc(w.label)}. <a href="/earth-day-2027.ics">Add 22 April 2027 to your calendar</a>.`
                : `We could not confirm that your sign-up (${esc(w.label)}) was sent. To be sure, <a href="${mailto(w, d)}">email it to jimi@treegens.org</a> or WhatsApp <a href="https://wa.me/254748020142">+254 748 020 142</a>.`, false);  // stays until closed: it carries links
