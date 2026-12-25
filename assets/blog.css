@@ -50,21 +50,30 @@ main{padding:2.5rem 0 5rem}
 .post table{width:100%;border-collapse:collapse;font-size:.95rem}
 .post th,.post td{text-align:left;vertical-align:top;padding:.6rem .75rem;border-bottom:1px solid var(--border)}
 .post thead th{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--glow-text);border-bottom:2px solid var(--primary)}
+@media(max-width:480px){.post th,.post td{padding-inline:.45rem}.post thead th{letter-spacing:.08em}}
 .post blockquote{margin:1.5rem 0;padding:1.25rem 1.5rem;border-left:3px solid var(--accent);background:var(--secondary);border-radius:0 .75rem .75rem 0}
 .post blockquote p{margin:0;font:italic 500 1.2rem/1.45 var(--serif)}
 .label{font-family:var(--sans);margin:0;font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.25em;color:var(--glow-text)}
 .more{max-width:42rem;margin:3.5rem auto 0;padding-top:2rem;border-top:1px solid var(--border)}
-.more ul{list-style:none;padding:0;margin:1rem 0 0}
+.more .sets{display:grid;gap:1.5rem;margin-top:1.25rem}
+@media(min-width:640px){.more .sets{grid-template-columns:1fr 1fr;gap:2rem 2.5rem}}
+.more h3{margin:0 0 .6rem;font:500 1.15rem/1.25 var(--serif)}
+.more ul{list-style:none;padding:0;margin:0}
 .more li+li{margin-top:.6rem}
 .more a{color:var(--primary);font-weight:600;text-underline-offset:3px}
-.post .list{list-style:none;padding:0;margin:2rem 0}
-.list li{padding:1.5rem 0;border-top:1px solid var(--border)}
-.list li:last-child{border-bottom:1px solid var(--border)}
-.post .list h2{font-size:clamp(1.3rem,3vw,1.7rem);margin:0 0 .5rem}
-.list h2 a{color:var(--fg);text-decoration:none}
-.list h2 a:hover{color:var(--primary);text-decoration:underline}
+.post .jump{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none;padding:0;margin:1.5rem 0 0}
+.post .jump li{margin:0;font-size:.95rem}
+.jump a{display:block;padding:.6rem 1.05rem;border-radius:999px;background:var(--secondary);font-weight:600;text-decoration:none}
+.jump a:hover{text-decoration:underline}
+.post section h2{scroll-margin-top:1.25rem}
+.post .list{list-style:none;padding:0;margin:1.25rem 0 0}
+.post .list li{margin:0;padding:1.25rem 0;border-top:1px solid var(--border)}
+.post .list h3{font-size:clamp(1.2rem,2.6vw,1.4rem);margin:0 0 .4rem}
+.list h3 a{color:var(--fg);text-decoration:none}
+.list h3 a:hover{color:var(--primary);text-decoration:underline}
 .list p{margin:0 0 .35rem}
-.list .when{font-size:.85rem;color:var(--muted)}
+.post .list .when{margin:0;font-size:.85rem;color:var(--muted)}
+.post .after{margin:2.5rem 0 0}
 footer{background:var(--night);color:var(--on-dark);overflow:hidden}
 .foot{display:grid;gap:2.5rem;padding-top:4rem;padding-bottom:3rem}
 @media(min-width:900px){.foot{grid-template-columns:2fr 1fr 1fr}}
