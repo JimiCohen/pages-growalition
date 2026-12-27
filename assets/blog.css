@@ -51,6 +51,8 @@ main{padding:2.5rem 0 5rem}
 .post th,.post td{text-align:left;vertical-align:top;padding:.6rem .75rem;border-bottom:1px solid var(--border)}
 .post thead th{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--glow-text);border-bottom:2px solid var(--primary)}
 @media(max-width:480px){.post th,.post td{padding-inline:.45rem}.post thead th{letter-spacing:.08em}}
+/* a letter grid (13 columns, the word search) has to fit a phone without sideways scrolling */
+@media(max-width:480px){.post table:has(th:nth-child(13)) th,.post table:has(th:nth-child(13)) td{padding-inline:.12rem;text-align:center;letter-spacing:0}}
 .post blockquote{margin:1.5rem 0;padding:1.25rem 1.5rem;border-left:3px solid var(--accent);background:var(--secondary);border-radius:0 .75rem .75rem 0}
 .post blockquote p{margin:0;font:italic 500 1.2rem/1.45 var(--serif)}
 .label{font-family:var(--sans);margin:0;font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.25em;color:var(--glow-text)}
