@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-YxD+naFvcWMCRfva1gl+4zYBQvJg0kyhWqje0+E/QZY='; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://treegens.org; form-action 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Earth Day Word Search: Free Puzzle With Answers | 1B Tree GROWalition</title>
 <meta name="description" content="This free Earth Day word search is a 12 by 12 puzzle with twelve words, a full answer key, tips for three age groups and a checked fact for the words.">
@@ -217,5 +217,31 @@
   </div>
   <div class="wrap"><div class="copy">© 2026 1B Tree GROWalition. A coalition of governments, NGOs, communities and people.</div></div>
 </footer>
+<script>
+/* Visit totals for growalition.org, kept on our own server at treegens.org.
+   Sent: one word for what happened and one word for the channel (utm_source).
+   Never a name, email, place, address or ID. No cookie, nothing stored in the
+   browser. Do Not Track and Global Privacy Control are respected. */
+(() => {
+  window.gwCount = () => {};
+  if (location.hostname !== 'growalition.org' || navigator.webdriver
+    || navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;
+  const known = ['x', 'instagram', 'tiktok', 'linkedin', 'facebook', 'youtube', 'reddit', 'producthunt', 'email', 'whatsapp', 'press'];
+  const named = (new URLSearchParams(location.search).get('utm_source') || '').toLowerCase();
+  const c = !named ? 'none' : known.includes(named) ? named : 'other';
+  const send = window.gwCount = (e) => {
+    fetch('https://treegens.org/api/t.php', {
+      method: 'POST', keepalive: true, credentials: 'omit', body: JSON.stringify({e, c}),
+    }).catch(() => {});
+  };
+  const path = location.pathname;
+  send(path === '/' || path === '/index.html' ? 'view_home' : /^\/blog\/(index\.html)?$/.test(path) ? 'view_blog' : 'view_guide');
+  document.addEventListener('click', (ev) => {
+    const way = ev.target.closest('[data-way]');
+    if (way) send('form_' + way.dataset.way);
+    else if (ev.target.closest('#pledge-share, #social a')) send('share');
+  }, true);
+})();
+</script>
 </body>
 </html>

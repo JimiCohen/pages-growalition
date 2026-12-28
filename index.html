@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-7cXCI0OMfPmmrnW2GtvLnq6b4UP8uUdRKBKLtp/ySjg='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://api.web3forms.com https://formsubmit.co data:; form-action 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-YxD+naFvcWMCRfva1gl+4zYBQvJg0kyhWqje0+E/QZY=' 'sha256-cMPVBsDsGYxyeR89Cd92ppJcgWCJmvjKDK8IgQ7mwYE='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://treegens.org https://api.web3forms.com https://formsubmit.co data:; form-action 'self'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>1B Tree GROWalition: Plant a billion trees on Earth Day 2027</title>
 <meta name="description" content="Twelve nations pledged at COP31 to plant more than one billion trees in 24 hours on Earth Day, 22 April 2027. Kenya is leading the way. Take action.">
@@ -715,7 +715,8 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
         <li>Who receives it: the GROWalition team, by email to jimi@treegens.org. The page sends it through <span class="relay-full">FormSubmit (formsubmit.co), a form-to-email service</span>.</li>
         <li>What it is used for: to contact you about the GROWalition and Earth Day 2027, as the form you used describes.</li>
         <li>To have your details removed, email <a href="mailto:jimi@treegens.org?subject=Please%20remove%20my%20details">jimi@treegens.org</a>.</li>
-        <li>This site sets no cookies and loads no analytics or advertising scripts. Share and download links open other sites only when you choose them.</li>
+        <li>This site sets no cookies and loads no advertising scripts. Share and download links open other sites only when you choose them.</li>
+        <li>We count page views, forms opened and sent, and presses on share buttons on our own server at treegens.org, with the day and one word for the channel, such as Instagram. We do not store your IP address, name or email with these counts. If your browser sends Do Not Track or Global Privacy Control, you are not counted.</li>
       </ul>
     </div>
   </div>
@@ -803,6 +804,32 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
 <p class="sr-only" id="live" role="status" aria-live="polite"></p>
 <div class="toast" id="toast" hidden><span id="toast-msg"></span><button class="x" type="button" id="toast-x" aria-label="Dismiss">×</button></div>
 
+<script>
+/* Visit totals for growalition.org, kept on our own server at treegens.org.
+   Sent: one word for what happened and one word for the channel (utm_source).
+   Never a name, email, place, address or ID. No cookie, nothing stored in the
+   browser. Do Not Track and Global Privacy Control are respected. */
+(() => {
+  window.gwCount = () => {};
+  if (location.hostname !== 'growalition.org' || navigator.webdriver
+    || navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;
+  const known = ['x', 'instagram', 'tiktok', 'linkedin', 'facebook', 'youtube', 'reddit', 'producthunt', 'email', 'whatsapp', 'press'];
+  const named = (new URLSearchParams(location.search).get('utm_source') || '').toLowerCase();
+  const c = !named ? 'none' : known.includes(named) ? named : 'other';
+  const send = window.gwCount = (e) => {
+    fetch('https://treegens.org/api/t.php', {
+      method: 'POST', keepalive: true, credentials: 'omit', body: JSON.stringify({e, c}),
+    }).catch(() => {});
+  };
+  const path = location.pathname;
+  send(path === '/' || path === '/index.html' ? 'view_home' : /^\/blog\/(index\.html)?$/.test(path) ? 'view_blog' : 'view_guide');
+  document.addEventListener('click', (ev) => {
+    const way = ev.target.closest('[data-way]');
+    if (way) send('form_' + way.dataset.way);
+    else if (ev.target.closest('#pledge-share, #social a')) send('share');
+  }, true);
+})();
+</script>
 <script>
 (() => {
   const SITE = 'https://growalition.org';
@@ -1025,6 +1052,7 @@ input:focus{outline:2px solid var(--glow);outline-offset:1px}
     const slow = setTimeout(() => { if (current !== token) return; $('wait').textContent = 'On its way. Your browser keeps sending this even if you close the page. Confirmation can take two minutes or more and will show here.'; $('wait').scrollIntoView({block: 'nearest'}); }, 2500);
     let ok = true;
     try { await sending; } catch { ok = false; }
+    if (!raw.website) window.gwCount?.(ok ? 'form_sent' : 'form_failed');
     clearTimeout(slow);
     if (dlg.open && current === token) {  // the same form is still on screen
       $('wait').textContent = ''; send.disabled = false; send.textContent = w.cta; form.removeAttribute('aria-busy');
